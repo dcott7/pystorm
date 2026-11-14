@@ -38,17 +38,21 @@ jobs:
     defaults:
       run:
         shell: bash -el {0}
+    env:
+      # The defaults channel requires accepting Anaconda's terms of service.
+      CONDA_PLUGINS_AUTO_ACCEPT_TOS: "yes"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: wheel
           path: dist
+      # Anaconda's own channel, which the 2019.10 distribution was built from.
+      # conda-forge no longer serves python 3.7.4.
       - uses: conda-incubator/setup-miniconda@v3
         with:
           activate-environment: target
-          channels: conda-forge
-          conda-remove-defaults: "true"
+          channels: defaults
           python-version: "3.7.4"
       - name: Install Anaconda 2019.10 package versions
         run: >
