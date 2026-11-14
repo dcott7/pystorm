@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  dev:
+    name: Lint, types, tests, docs (dev env)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - uses: actions/checkout@v4
+      # setup-python has no 3.8 build for newer runner images; conda still does.
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: dev
+          channels: conda-forge
+          conda-remove-defaults: "true"
+          python-version: "3.8"
+      - run: python -m pip install -r requirements-dev.txt
+      - run: mypy
+      - run: pytest
+      - run: sphinx-build -W -b html docs/api docs/api/_build
+      - run: python -m build --wheel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wheel
+          path: dist/*.whl
+
+  target:
+    # Mirrors the offline analyst machines: Anaconda 2019.10 package versions.
+    name: Install + test in target env (Python 3.7)
+    needs: dev
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    env:
+      # The defaults channel requires accepting Anaconda's terms of service.
+      CONDA_PLUGINS_AUTO_ACCEPT_TOS: "yes"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: wheel
+          path: dist
+      # Anaconda's own channel, which the 2019.10 distribution was built from.
+      # conda-forge no longer serves python 3.7.4.
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: target
+          channels: defaults
+          python-version: "3.7.4"
+      - name: Install Anaconda 2019.10 package versions
+        run: >
+          conda install -y
+          pip=19.2.3 setuptools=41.4.0
+          numpy=1.17.2 pandas=0.25.1 scipy=1.3.1
+          matplotlib=3.1.1 seaborn=0.9.0 scikit-learn=0.21.3
+          pymysql=1.0.2
+      - name: Install the wheel the way analysts will (no index)
+        run: python -m pip install --no-index dist/*.whl
+      - name: Test the installed package
+        run: |
+          python -m pip install pytest==7.4.4 pytest-cov==4.1.0 coverage==7.2.7
+          mv src src.hidden   # make sure tests import the installed wheel
+          python -m pytest -p no:cacheprovider --cov-config=pyproject.toml

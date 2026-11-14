@@ -1,0 +1,10 @@
+# Dev tools, pinned to the last releases that still support Python 3.7 so the
+# same versions run locally and in the CI job that mirrors the target machines.
+# Install with:  python -m pip install -r requirements-dev.txt
+-e .
+pytest==7.4.4
+pytest-cov==4.1.0
+coverage==7.2.7
+mypy==1.4.1
+sphinx==5.3.0
+build==1.2.2.post1

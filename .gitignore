@@ -11,3 +11,17 @@ wheels/
 
 # Local discovery brief
 GOAL.md
+
+# Built API docs
+docs/api/_build/
+
+# Test artifacts
+.coverage
+
+# Internal notes and real-schema details (kept local)
+docs/spec.md
+docs/design.md
+/questions.txt
+/db_schema.json
+/doe_schema.json
+/clean.py
