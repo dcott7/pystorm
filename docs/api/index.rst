@@ -1,0 +1,75 @@
+pystorm API reference
+=====================
+
+.. automodule:: pystorm
+
+Connecting
+----------
+
+.. autofunction:: pystorm.connect
+
+.. autoclass:: pystorm.Database
+   :members:
+
+.. autoclass:: pystorm.ConnectionSpec
+   :members: resolve, location
+
+.. automodule:: pystorm.info
+   :members: DatabaseInfo, ProcessingStep, rep_ranges
+
+Several databases
+-----------------
+
+.. automodule:: pystorm.dbset
+
+.. autofunction:: pystorm.connect_many
+
+.. autoclass:: pystorm.DatabaseSet
+   :members:
+
+.. autoclass:: pystorm.MultiQuery
+   :members: statements, to_sql, fetch
+
+Querying
+--------
+
+.. automodule:: pystorm.query
+   :members: Query
+
+.. automodule:: pystorm.filters
+   :members:
+
+Run selection
+-------------
+
+.. automodule:: pystorm.runs
+   :members:
+
+Schema
+------
+
+.. automodule:: pystorm.schema
+   :members:
+
+Backends
+--------
+
+.. automodule:: pystorm.backends
+
+.. autoclass:: pystorm.backends.Backend
+   :members:
+
+.. autoclass:: pystorm.backends.Dialect
+   :members:
+
+.. autoclass:: pystorm.backends.MariaDBBackend
+   :members:
+
+.. autoclass:: pystorm.backends.SQLiteBackend
+   :members:
+
+Errors
+------
+
+.. automodule:: pystorm.errors
+   :members:

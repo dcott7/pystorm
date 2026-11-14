@@ -1,0 +1,4938 @@
+{
+    "Shelter": {
+        "PKEY": "int(11)",
+        "ShelterName": "varchar(255)"
+    },
+    "AirRefueling": {
+        "Source_PKEY": "int(11)",
+        "AirRefuelCycle_PKEY": "int(11)",
+        "AirCommand_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "ARRefuelPool_PKEY": "int(11)",
+        "MaxDelivery": "int(11)",
+        "RedundancyPercent": "int(11)",
+        "MakeupAssignment": "int(11)",
+        "PotentialAssignment": "int(11)",
+        "AccumulatedDeficit": "int(11)",
+        "AllocationPct": "decimal(18,6)",
+        "AllocatedFuel": "int(11)",
+        "UnassignedReallocattedFuel": "int(11)",
+        "AssignedFuel": "int(11)",
+        "ScheduledFuel": "int(11)",
+        "DeliveredFuel": "int(11)",
+        "ConsumedFuel": "int(11)"
+    },
+    "AirliftCargo": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "Resource_PKEY": "int(11)",
+        "PlanningAirCommand_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "OrigSurfaceAsset_PKEY": "int(11)",
+        "DestSurfaceAsset_PKEY": "int(11)",
+        "TypeTalMission_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "PackageId": "int(11)",
+        "FlightId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "CurrNumber": "decimal(18,6)",
+        "Weight": "decimal(18,6)"
+    },
+    "PortState": {
+        "PKEY": "int(11)",
+        "PortStateName": "varchar(255)"
+    },
+    "ObservationValidity": {
+        "PKEY": "int(11)",
+        "ObservationValidityName": "varchar(255)"
+    },
+    "RadiationLevel": {
+        "PKEY": "int(11)",
+        "RadiationLevelName": "varchar(255)",
+        "RadiationLevelMask": "int(11)"
+    },
+    "SupplyTrainVehicles": {
+        "Source_PKEY": "int(11)",
+        "TypeTransMode_PKEY": "int(11)",
+        "SupplyTrain_PKEY": "int(11)",
+        "SupplyTrainId": "int(11)",
+        "IsAirliftCargoSupplyTrain": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "NumVehicles": "int(11)"
+    },
+    "ParentSysResourceMgr": {
+        "PKEY": "int(11)",
+        "ParentSysResourceMgrName": "varchar(255)"
+    },
+    "OnloadUnitSurfaceAsset": {
+        "PKEY": "int(11)",
+        "OnloadUnitSurfaceAssetName": "varchar(255)",
+        "OnloadUnitSurfaceAssetType": "varchar(255)",
+        "OnloadUnitSurfaceTargetType": "varchar(255)"
+    },
+    "HostileRegion": {
+        "Source_PKEY": "int(11)",
+        "AirCommand_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "RegionId": "int(11)",
+        "Name": "varchar(255)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Seq": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)"
+    },
+    "DataDictDescription": {
+        "DataDictId_PKEY": "int(11)",
+        "Seq": "int(11)",
+        "Description": "varchar(255)"
+    },
+    "DailyAircraftStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "AirAsset_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "OperSurfaceAsset_PKEY": "int(11)",
+        "AircraftStatusRecType_PKEY": "int(11)",
+        "NumberOf": "decimal(18,6)"
+    },
+    "SurfaceTargetElement": {
+        "PKEY": "int(11)",
+        "SurfaceTargetElementName": "varchar(255)"
+    },
+    "PerfEvalAirPlanMission": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "AirCommandGroup_PKEY": "int(11)",
+        "AirCommand_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "CPUTime": "decimal(18,6)"
+    },
+    "KillerEquipment": {
+        "PKEY": "int(11)",
+        "KillerEquipmentName": "varchar(255)"
+    },
+    "DwManagerStagingArea": {
+        "DwManager_PKEY": "int(11)",
+        "TransName": "varchar(255)",
+        "WarehouseName": "varchar(255)"
+    },
+    "AircraftMaintenance": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Maintenance_PKEY": "int(11)",
+        "MaintenanceAlternative_PKEY": "int(11)",
+        "MaintenanceCategory_PKEY": "int(11)",
+        "Requested": "int(11)",
+        "Started": "int(11)",
+        "Completed": "int(11)",
+        "Canceled": "int(11)"
+    },
+    "GroundUnitUnopposedMovement": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "UnopposedMovementRate": "decimal(18,6)",
+        "UnopposedMovementDegrade": "decimal(18,6)"
+    },
+    "AsatSystem": {
+        "PKEY": "int(11)",
+        "AsatSystemName": "varchar(255)"
+    },
+    "DimensionTableDataDict": {
+        "DimensionTable_PKEY": "int(11)",
+        "DataDictId_PKEY": "int(11)"
+    },
+    "VictimType": {
+        "PKEY": "int(11)",
+        "VictimType": "varchar(255)"
+    },
+    "NavalMineClearingEvent": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "NavalMine_PKEY": "int(11)",
+        "NavalMineGroup_PKEY": "int(11)",
+        "NavalMinefield_PKEY": "int(11)",
+        "NavalMineClearingArea_PKEY": "int(11)",
+        "NavalMinePlatform_PKEY": "int(11)",
+        "ClearingEvent": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "EventType": "varchar(255)",
+        "DeltaDetected": "int(11)",
+        "DeltaNeutralized": "int(11)"
+    },
+    "VictimMissionUserDefined": {
+        "VictimMission_PKEY": "int(11)",
+        "MetaMission": "char(50)"
+    },
+    "NavalAssetPortStatus": {
+        "Source_PKEY": "int(11)",
+        "ChildSurfaceAsset_PKEY": "int(11)",
+        "NavalAssetType_PKEY": "int(11)",
+        "ParentSurfaceAsset_PKEY": "int(11)",
+        "NavalBase_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "NavalAssetPortStateName": "varchar(255)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)"
+    },
+    "GroundUnitOrderAssignment": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "GroundUnitOrder_PKEY": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "GeneratedOrder": "int(11)",
+        "OrderPending": "int(11)"
+    },
+    "TerritoryCtrlEndStateRegionArc": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "RegionId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Seq": "int(11)"
+    },
+    "GridCellTerrControlStatus": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAssetGridCell_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "BlueTerrControlStatus": "varchar(255)",
+        "RedTerrControlStatus": "varchar(255)",
+        "TerrControlState": "varchar(255)",
+        "CombatantCtrlState": "varchar(255)"
+    },
+    "DwManagerMemorySetting": {
+        "DwManager_PKEY": "int(11)",
+        "MaxMemorySettingMb": "decimal(18,6)"
+    },
+    "SpecialEffectDetails": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "PhaseMeasure_PKEY": "int(11)",
+        "SpecialEffectEvent_PKEY": "int(11)",
+        "SpecialEffectCause_PKEY": "int(11)",
+        "TypeSpecEff_PKEY": "int(11)",
+        "SpecEffGroup_PKEY": "int(11)",
+        "SpecEffElement_PKEY": "int(11)",
+        "SpecEffTypeKilled_PKEY": "int(11)",
+        "VictimSurfaceAsset_PKEY": "int(11)",
+        "VictimSide_PKEY": "int(11)",
+        "VictimSiteType_PKEY": "int(11)",
+        "VictimAirUnit_PKEY": "int(11)",
+        "OrbitalAsset_PKEY": "int(11)",
+        "ScriptedOrbitalAssetState_PKEY": "int(11)",
+        "GroundCombatSubArc_PKEY": "int(11)",
+        "Arc_PKEY": "int(11)",
+        "IsrSide_PKEY": "int(11)",
+        "IsrSensor_PKEY": "int(11)",
+        "IsrResolution_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "RegionId": "int(11)",
+        "SpecEffEventAdjId": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "EffectSuccessful": "int(11)",
+        "EffectivenessProb": "decimal(18,6)",
+        "PersDegradeDegree": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "KillNumAttacked": "decimal(18,6)",
+        "KillNumKilled": "decimal(18,6)",
+        "EventStartTime": "decimal(18,6)",
+        "EventSuccessful": "int(11)"
+    },
+    "PackageMission": {
+        "PKEY": "int(11)",
+        "PackageMissionName": "varchar(255)"
+    },
+    "GroundCombatNode": {
+        "PKEY": "int(11)",
+        "Name": "varchar(255)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Radius": "int(11)",
+        "TerrainType": "varchar(255)"
+    },
+    "Measure": {
+        "PKEY": "int(11)",
+        "MeasureName": "varchar(255)"
+    },
+    "SupplyReplenishment": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Resource_PKEY": "int(11)",
+        "OrigSurfaceAsset_PKEY": "int(11)",
+        "DestSurfaceAsset_PKEY": "int(11)",
+        "AmountRequested": "int(11)",
+        "AmountDelivered": "int(11)",
+        "RequestTime": "decimal(18,6)"
+    },
+    "FlightPlanExecRefuelTarget": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "PlanningAirCommand_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "PlanAirAssetConfig_PKEY": "int(11)",
+        "ExecAirAssetConfig_PKEY": "int(11)",
+        "PlanDefA2ALoad_PKEY": "int(11)",
+        "ExecDefA2ALoad_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "PlanExecTargetType_PKEY": "int(11)",
+        "PlanExecTarget_PKEY": "int(11)",
+        "PackageId": "int(11)",
+        "FlightId": "int(11)",
+        "FlightGroupId": "int(11)",
+        "IsFirstTarget": "int(11)",
+        "IsLastTarget": "int(11)",
+        "TargetStartLat": "decimal(18,6)",
+        "TargetStartLon": "decimal(18,6)",
+        "TargetFinalLat": "decimal(18,6)",
+        "TargetFinalLon": "decimal(18,6)",
+        "TargetStartDay": "decimal(18,6)",
+        "TargetEndDay": "decimal(18,6)"
+    },
+    "SpecialEffectCause": {
+        "PKEY": "int(11)",
+        "SpecEffCauseName": "varchar(255)"
+    },
+    "SupportSysResourceMgr": {
+        "PKEY": "int(11)",
+        "SupportSysResourceMgrName": "varchar(255)"
+    },
+    "MetaPackageFailedPackage": {
+        "PKEY": "int(11)",
+        "PackageId": "varchar(255)"
+    },
+    "AirToAirShotSummary": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Phase_PKEY": "int(11)",
+        "AirC3State_PKEY": "int(11)",
+        "CloudCoverBand_PKEY": "int(11)",
+        "KillerAirUnit_PKEY": "int(11)",
+        "KillerAircraft_PKEY": "int(11)",
+        "KillerSubMissionAirAsset_PKEY": "int(11)",
+        "KillerAirMunt_PKEY": "int(11)",
+        "KillerSide_PKEY": "int(11)",
+        "KillerMission_PKEY": "int(11)",
+        "VictimAirUnit_PKEY": "int(11)",
+        "VictimAircraft_PKEY": "int(11)",
+        "VictimSide_PKEY": "int(11)",
+        "VictimMission_PKEY": "int(11)",
+        "KillerShots": "int(11)",
+        "ShotsCountered": "int(11)",
+        "KillerShotSeconds": "decimal(18,6)",
+        "NumberOfVictimAircraftLost": "int(11)"
+    },
+    "PerfEvalCAPPlanner": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "AirCommandGroup_PKEY": "int(11)",
+        "AirCommand_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "CPUTime": "decimal(18,6)",
+        "P1CPUTime": "decimal(18,6)",
+        "P2CPUTime": "decimal(18,6)",
+        "P3CPUTime": "decimal(18,6)",
+        "OtherCPUTime": "decimal(18,6)",
+        "NumAirUnits": "int(11)",
+        "NumTargets": "int(11)",
+        "NumTimeSlots": "int(11)",
+        "NumCandidateFlights": "int(11)",
+        "NumBlocks": "int(11)",
+        "SortiesAvailable": "int(11)",
+        "SortiesScheduled": "int(11)",
+        "AirUnitsDisabled": "int(11)",
+        "SortiesLost": "int(11)",
+        "TargetsDisabled": "int(11)",
+        "BlocksAbandoned": "int(11)",
+        "P1Rows": "int(11)",
+        "P1Columns": "int(11)",
+        "P1Nonzeros": "int(11)",
+        "P2Rows": "int(11)",
+        "P2Columns": "int(11)",
+        "P2Nonzeros": "int(11)",
+        "P3Rows": "int(11)",
+        "P3Columns": "int(11)",
+        "P3Nonzeros": "int(11)"
+    },
+    "TakeoffLosses": {
+        "Source_PKEY": "int(11)",
+        "VictimAirUnit_PKEY": "int(11)",
+        "VictimAircraft_PKEY": "int(11)",
+        "VictimSide_PKEY": "int(11)",
+        "VictimMission_PKEY": "int(11)",
+        "SpecialEffectCause_PKEY": "int(11)",
+        "PlanningType_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "InteractionSetId": "int(11)",
+        "InteractionId": "int(11)",
+        "VictimPackageId": "int(11)",
+        "VictimFlightId": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "SimTime": "decimal(18,6)",
+        "NumberAcLeft": "int(11)",
+        "NumberAcLost": "int(11)"
+    },
+    "StorageStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Storage_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaNumber": "decimal(18,6)"
+    },
+    "DwManagerTableFinalized": {
+        "DwManager_PKEY": "int(11)",
+        "DwManagerTable_PKEY": "int(11)"
+    },
+    "EWGCIContour": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SignatureBand_PKEY": "int(11)",
+        "ContourId": "int(11)",
+        "PointId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Altitude": "decimal(18,6)",
+        "Signature": "decimal(18,6)"
+    },
+    "BeachLandingZone": {
+        "PKEY": "int(11)",
+        "BeachLandingZoneName": "varchar(255)"
+    },
+    "DepartureDay": {
+        "PKEY": "int(11)",
+        "DepartureDay": "int(11)"
+    },
+    "AirApportionmentClass": {
+        "PKEY": "int(11)",
+        "AirApportionmentClassName": "varchar(255)"
+    },
+    "ExecDefA2ALoad": {
+        "PKEY": "int(11)",
+        "ExecDefA2ALoadName": "varchar(255)"
+    },
+    "SurfaceElementEvent": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SurfaceElement_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "NumberOfAdditions": "int(11)",
+        "NumberOfReductions": "int(11)"
+    },
+    "DCAPPointRegion": {
+        "Source_PKEY": "int(11)",
+        "CAPType_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "AirCommand_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "DCAPRegionId": "int(11)",
+        "CAPOrbitId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Radius": "decimal(18,6)"
+    },
+    "MaritimePatrolBarrier": {
+        "PKEY": "int(11)",
+        "BarrierName": "varchar(255)"
+    },
+    "NavalFormation": {
+        "PKEY": "int(11)",
+        "FormationName": "varchar(255)"
+    },
+    "TbmWarning": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "TbmWarningSystem_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "FlightId": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaNumber": "int(11)"
+    },
+    "PlanDefA2ALoad": {
+        "PKEY": "int(11)",
+        "PlanDefA2ALoadName": "varchar(255)"
+    },
+    "WaewDetonationDetails": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "WaewSide_PKEY": "int(11)",
+        "WaewEvent_PKEY": "int(11)",
+        "RadiationLevel_PKEY": "int(11)",
+        "VictimSurfaceAsset_PKEY": "int(11)",
+        "VictimSide_PKEY": "int(11)",
+        "VictimElement_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "VictimLatitude": "decimal(18,6)",
+        "VictimLongitude": "decimal(18,6)",
+        "SimTime": "decimal(18,6)",
+        "RepairableLosses": "decimal(18,6)",
+        "NonRepairableLosses": "decimal(18,6)",
+        "QueryId": "int(11)"
+    },
+    "KillerType": {
+        "PKEY": "int(11)",
+        "KillerType": "varchar(255)"
+    },
+    "NavalBaseElementStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "NavalBaseElement_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaNumber": "decimal(18,6)"
+    },
+    "MaintenanceCategory": {
+        "PKEY": "int(11)",
+        "CategoryId": "varchar(255)"
+    },
+    "NavalAssetDetection": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "VictimSide_PKEY": "int(11)",
+        "NavAssetDetectSource_PKEY": "int(11)",
+        "NavAssetDetectSensor_PKEY": "int(11)",
+        "Tec_PKEY": "int(11)",
+        "NavalAssetType_PKEY": "int(11)",
+        "NavAssetDetectTgt_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "SimTime": "decimal(18,6)"
+    },
+    "LandingBoat": {
+        "PKEY": "int(11)",
+        "LandingBoatName": "varchar(255)"
+    },
+    "MaritimeRegionSpecifics": {
+        "Source_PKEY": "int(11)",
+        "MaritimeRegion_PKEY": "int(11)",
+        "RegionId": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Seq": "int(11)"
+    },
+    "IsrAoiRequirementStatus": {
+        "Source_PKEY": "int(11)",
+        "AreaOfInterest_PKEY": "int(11)",
+        "AreaOfInterestType_PKEY": "int(11)",
+        "IsrGridCell_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "IsrPlatform_PKEY": "int(11)",
+        "IsrSensor_PKEY": "int(11)",
+        "IsrResolution_PKEY": "int(11)",
+        "IsrRequirement_PKEY": "int(11)",
+        "DayFraction": "decimal(18,6)",
+        "CellFractionOfAOI": "decimal(18,6)",
+        "MonitoringRequirementsMet": "decimal(18,6)"
+    },
+    "EventClock": {
+        "Source_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)"
+    },
+    "MaritimeNetworkNode": {
+        "PKEY": "int(11)",
+        "Name": "varchar(255)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Radius": "decimal(18,6)"
+    },
+    "VictimAircraft": {
+        "PKEY": "int(11)",
+        "VictimAircraftName": "varchar(255)",
+        "MinLandingRunwayLength": "int(11)",
+        "MinMissionRunwayLength": "int(11)",
+        "MinDispersalRunwayLength": "int(11)"
+    },
+    "FuelType": {
+        "PKEY": "int(11)",
+        "FuelTypeName": "varchar(255)"
+    },
+    "SurfaceToAirShot": {
+        "Source_PKEY": "int(11)",
+        "KillerAirDefense_PKEY": "int(11)",
+        "KillerAirDefMunt_PKEY": "int(11)",
+        "KillerSide_PKEY": "int(11)",
+        "KillerSurfaceAsset_PKEY": "int(11)",
+        "IadsState_PKEY": "int(11)",
+        "RemoteEngageType_PKEY": "int(11)",
+        "VictimTarget_PKEY": "int(11)",
+        "VictimAirUnit_PKEY": "int(11)",
+        "VictimAircraft_PKEY": "int(11)",
+        "VictimSide_PKEY": "int(11)",
+        "VictimMission_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "InteractionSetId": "int(11)",
+        "InteractionId": "int(11)",
+        "KillerShots": "int(11)",
+        "ShotsCountered": "int(11)",
+        "VictimsKilled": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "VictimFlightId": "int(11)",
+        "NumberTargetEntered": "int(11)",
+        "NumberTargetEscaped": "int(11)"
+    },
+    "VictimStandardTarget": {
+        "PKEY": "int(11)",
+        "VictimStandardTargetType": "varchar(255)",
+        "Elements": "int(11)",
+        "Radius": "int(11)"
+    },
+    "DimensionFieldSize": {
+        "DimensionField_PKEY": "int(11)",
+        "Size": "int(11)"
+    },
+    "UnfulfilledSpr": {
+        "Source_PKEY": "int(11)",
+        "RequestedDay_PKEY": "int(11)",
+        "ParentSysResourceMgr_PKEY": "int(11)",
+        "ChildSysResourceMgr_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Resource_PKEY": "int(11)",
+        "ReqtTime": "decimal(18,6)",
+        "AmountRequested": "int(11)",
+        "Urgency": "varchar(255)",
+        "TalReqt": "int(11)"
+    },
+    "AirAsset": {
+        "PKEY": "int(11)",
+        "AirAssetName": "varchar(255)",
+        "MunitionType": "varchar(255)",
+        "MinLandingRunwayLength": "int(11)",
+        "MinMissionRunwayLength": "int(11)",
+        "MinDispersalRunwayLength": "int(11)",
+        "CASOrbitType": "varchar(255)"
+    },
+    "DwManagerTime": {
+        "DwManager_PKEY": "int(11)",
+        "TotalTime": "decimal(18,6)"
+    },
+    "EwNodeLocation": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Icon_PKEY": "int(11)",
+        "FilterObject_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "StartLatitude": "decimal(18,6)",
+        "StartLongitude": "decimal(18,6)",
+        "EndLatitude": "decimal(18,6)",
+        "EndLongitude": "decimal(18,6)"
+    },
+    "Node": {
+        "PKEY": "int(11)",
+        "NodeName": "varchar(255)",
+        "OriginalNodeName": "varchar(255)",
+        "NodeMode": "varchar(255)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)"
+    },
+    "MineClearingArea": {
+        "PKEY": "int(11)",
+        "MineClearingAreaName": "varchar(255)"
+    },
+    "Arc": {
+        "PKEY": "int(11)",
+        "ArcName": "varchar(255)",
+        "ArcType": "varchar(255)",
+        "ArcMode": "varchar(255)",
+        "ArcLength": "decimal(18,6)",
+        "ArcCapacity": "decimal(18,6)",
+        "ArcMaxSpeed": "decimal(18,6)"
+    },
+    "RearAreaNetworkNodeStatus": {
+        "Source_PKEY": "int(11)",
+        "Node_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "BlueTerrControlStatus": "varchar(255)",
+        "RedTerrControlStatus": "varchar(255)",
+        "TerrControlState": "varchar(255)"
+    },
+    "GroundUnitStatusChronology": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "SuperiorCommand_PKEY": "int(11)",
+        "GroundUnitState_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "CurrStrength": "decimal(18,6)",
+        "FracOrigStrength": "decimal(18,6)",
+        "FracDeployedStrength": "decimal(18,6)",
+        "FracStagedStrength": "decimal(18,6)"
+    },
+    "PerfEvalAirPlanCmdGroup": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "AirCommandGroup_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "CPUTime": "decimal(18,6)"
+    },
+    "MaritimeMinefieldArea": {
+        "Source_PKEY": "int(11)",
+        "NavalMinefield_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "RegionId": "int(11)",
+        "AreaName": "varchar(255)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Seq": "int(11)"
+    },
+    "MetaPackageStatus": {
+        "PKEY": "int(11)",
+        "MetaPackageStatusName": "varchar(255)"
+    },
+    "MetaPackageMission": {
+        "PKEY": "int(11)",
+        "MetaPackageMissionName": "varchar(255)"
+    },
+    "AircraftReturningMob": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "GoingToMob": "int(11)",
+        "ReturningFromMob": "int(11)"
+    },
+    "GroundCombatSubArc": {
+        "PKEY": "int(11)",
+        "ArcName": "varchar(255)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Width": "int(11)",
+        "TerrainType": "varchar(255)"
+    },
+    "TypeTransMode": {
+        "PKEY": "int(11)",
+        "TypeTransModeName": "varchar(255)"
+    },
+    "DwManagerTableProfile": {
+        "DwManager_PKEY": "int(11)",
+        "DwManagerTable_PKEY": "int(11)",
+        "DwQueryType_PKEY": "int(11)",
+        "QueryId": "int(11)",
+        "State": "varchar(255)",
+        "Duration": "decimal(18,6)"
+    },
+    "ProsecutionEventReason": {
+        "PKEY": "int(11)",
+        "Name": "varchar(255)"
+    },
+    "MaritimeProsecution": {
+        "Source_PKEY": "int(11)",
+        "MaritimeAttacker_PKEY": "int(11)",
+        "MaritimeAttackerOwner_PKEY": "int(11)",
+        "NavalAssetType_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "ProsecutionEvent": "int(11)",
+        "IsAirMission": "int(11)",
+        "InitialRange": "decimal(18,6)",
+        "Latitude1": "decimal(18,6)",
+        "Longitude1": "decimal(18,6)",
+        "Latitude2": "decimal(18,6)",
+        "Longitude2": "decimal(18,6)",
+        "StartTime": "decimal(18,6)"
+    },
+    "NavalTarget": {
+        "PKEY": "int(11)",
+        "NavalTargetType": "varchar(255)"
+    },
+    "FlightStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "PlanningAirCommand_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "PlanAirAssetConfig_PKEY": "int(11)",
+        "ExecAirAssetConfig_PKEY": "int(11)",
+        "PlanDefA2ALoad_PKEY": "int(11)",
+        "ExecDefA2ALoad_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "OperSurfaceAsset_PKEY": "int(11)",
+        "FlightTarget_PKEY": "int(11)",
+        "FlightTargetComponent_PKEY": "int(11)",
+        "TargetSurfaceAsset_PKEY": "int(11)",
+        "PackageMission_PKEY": "int(11)",
+        "PackageStatus_PKEY": "int(11)",
+        "FlightOutcome_PKEY": "int(11)",
+        "MetaPackage_PKEY": "int(11)",
+        "PlanningType_PKEY": "int(11)",
+        "PackageId": "int(11)",
+        "FlightId": "int(11)",
+        "NumTimesFlownForS2ACalibration": "int(11)",
+        "AtoFileLineNum": "varchar(255)",
+        "AtoFileName": "varchar(255)",
+        "IsRequired": "int(11)",
+        "IsDependent": "int(11)",
+        "IsMainMember": "int(11)",
+        "NumRefuelingsPerAc": "int(11)",
+        "OrigNumAc": "int(11)",
+        "ScheduledTime": "decimal(18,6)",
+        "PlannedTimeOnTgt": "decimal(18,6)",
+        "Scheduled": "int(11)",
+        "Configured": "int(11)",
+        "InFlight": "int(11)",
+        "Cancelled": "int(11)",
+        "TooLateToSchedule": "int(11)",
+        "OffAlert": "int(11)",
+        "Aborted": "int(11)",
+        "Destroyed": "int(11)",
+        "Finished": "int(11)",
+        "IsOneWay": "int(11)"
+    },
+    "SysResourceMgr": {
+        "PKEY": "int(11)",
+        "SysResourceMgrName": "varchar(255)"
+    },
+    "PlanningMission": {
+        "PKEY": "int(11)",
+        "PlanningMissionName": "varchar(255)"
+    },
+    "LauncherStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "Launcher_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaNumber": "int(11)"
+    },
+    "FuelConsumption": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "Supplier_PKEY": "int(11)",
+        "Consumer_PKEY": "int(11)",
+        "FuelType_PKEY": "int(11)",
+        "SysResourceMgr_PKEY": "int(11)",
+        "TypeTransMode_PKEY": "int(11)",
+        "ConsumerDetail_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "FuelDemand": "decimal(18,6)",
+        "FuelShortage": "decimal(18,6)",
+        "FuelDelayTime": "decimal(18,6)"
+    },
+    "Command": {
+        "PKEY": "int(11)",
+        "CommandName": "varchar(255)",
+        "CommandTypeName": "varchar(255)"
+    },
+    "EventType": {
+        "PKEY": "int(11)",
+        "EventTypeName": "varchar(255)"
+    },
+    "DirectEffect": {
+        "PKEY": "int(11)",
+        "DirectEffectName": "varchar(255)"
+    },
+    "ExcursionStatus": {
+        "Scenario": "varchar(255)",
+        "Rep": "int(11)",
+        "ExcursionState_PKEY": "int(11)"
+    },
+    "AccumulatedDay": {
+        "Day_PKEY": "int(11)",
+        "Day": "int(11)",
+        "AccumulatedDay": "int(11)"
+    },
+    "ChemBioPackage": {
+        "PKEY": "int(11)",
+        "ChemBioPackageName": "varchar(255)"
+    },
+    "FlightPlanExecFlightTarget": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "PlanningAirCommand_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "PlanAirAssetConfig_PKEY": "int(11)",
+        "ExecAirAssetConfig_PKEY": "int(11)",
+        "PlanDefA2ALoad_PKEY": "int(11)",
+        "ExecDefA2ALoad_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "FlightTarget_PKEY": "int(11)",
+        "FlightTargetComponent_PKEY": "int(11)",
+        "TargetSurfaceAsset_PKEY": "int(11)",
+        "PackageId": "int(11)",
+        "FlightId": "int(11)",
+        "IsFirstTarget": "int(11)",
+        "IsLastTarget": "int(11)"
+    },
+    "KillerEquipmentUserDefined": {
+        "KillerEquipment_PKEY": "int(11)",
+        "Types": "char(50)"
+    },
+    "PipelineState": {
+        "PKEY": "int(11)",
+        "PipelineStateName": "varchar(255)"
+    },
+    "NavalFunctionalArea": {
+        "PKEY": "int(11)",
+        "NavalFunctionalAreaName": "varchar(255)"
+    },
+    "IsrSensorObsOfSurfaceAsset": {
+        "Source_PKEY": "int(11)",
+        "IsrSensor_PKEY": "int(11)",
+        "IsrSensorMode_PKEY": "int(11)",
+        "IsrPlatform_PKEY": "int(11)",
+        "IsrRequirement_PKEY": "int(11)",
+        "IsrResolution_PKEY": "int(11)",
+        "DayCycle_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "ObservationOutcome_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "TypeIntelTarget_PKEY": "int(11)",
+        "ObservationValidity_PKEY": "int(11)",
+        "IsrJamFailure_PKEY": "int(11)",
+        "EventId": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "SimTime": "decimal(18,6)",
+        "TimeAvailable": "decimal(18,6)"
+    },
+    "DwManagerTempDirectory": {
+        "DwManager_PKEY": "int(11)",
+        "TempDirectoryName": "varchar(255)"
+    },
+    "InventoryTransType": {
+        "PKEY": "int(11)",
+        "InventoryTransTypeName": "varchar(255)"
+    },
+    "FactFieldDataDict": {
+        "FactField_PKEY": "int(11)",
+        "DataDictId_PKEY": "int(11)"
+    },
+    "LossType": {
+        "PKEY": "int(11)",
+        "LossTypeName": "varchar(255)"
+    },
+    "SurfaceAssetEvent": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "EventId": "int(11)",
+        "SimTime": "decimal(18,6)"
+    },
+    "OrigSysResourceMgr": {
+        "PKEY": "int(11)",
+        "OrigSysResourceMgrName": "varchar(255)"
+    },
+    "SurfaceAsset": {
+        "PKEY": "int(11)",
+        "SurfaceAssetName": "varchar(255)",
+        "SurfaceAssetType": "varchar(255)",
+        "SurfaceTargetType": "varchar(255)"
+    },
+    "DamageAssessEventType": {
+        "PKEY": "int(11)",
+        "DamageAssessEventTypeName": "varchar(255)"
+    },
+    "SurfaceJammer": {
+        "PKEY": "int(11)",
+        "SurfaceJammerName": "varchar(255)"
+    },
+    "IsrAoiObservations": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "IsrSensor_PKEY": "int(11)",
+        "IsrSensorMode_PKEY": "int(11)",
+        "DayCycle_PKEY": "int(11)",
+        "AreaOfInterest_PKEY": "int(11)",
+        "AreaOfInterestType_PKEY": "int(11)",
+        "IsrResolution_PKEY": "int(11)",
+        "IsrRequirement_PKEY": "int(11)",
+        "IsrPlatform_PKEY": "int(11)",
+        "SuccessfulObs": "int(11)",
+        "FailedObsIsrJam": "int(11)"
+    },
+    "Icon": {
+        "PKEY": "int(11)",
+        "IconName": "varchar(255)"
+    },
+    "FlightAirMunition": {
+        "Source_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "AirMunt_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "PackageId": "int(11)",
+        "FlightGroupId": "int(11)",
+        "FlightId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "CurrNumber": "int(11)"
+    },
+    "DataWarehouseStatus": {
+        "Status": "varchar(255)"
+    },
+    "Radar": {
+        "PKEY": "int(11)",
+        "RadarName": "varchar(255)"
+    },
+    "IndirectEffect": {
+        "PKEY": "int(11)",
+        "IndirectEffectName": "varchar(255)"
+    },
+    "VictimState": {
+        "PKEY": "int(11)",
+        "VictimStateName": "varchar(255)"
+    },
+    "SurfaceAssetWarningStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "TimeUnderWarning": "decimal(18,6)",
+        "FracDayUnderWarning": "decimal(18,6)"
+    },
+    "OrbitalConeCoverage": {
+        "Source_PKEY": "int(11)",
+        "IsrPlatform_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "NumInView": "int(11)"
+    },
+    "DwQueryType": {
+        "PKEY": "int(11)",
+        "Name": "varchar(255)"
+    },
+    "CargoStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Resource_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaNumber": "decimal(18,6)"
+    },
+    "BeachLandingZoneStatus": {
+        "Source_PKEY": "int(11)",
+        "BeachLandingZone_PKEY": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)"
+    },
+    "KillerSide": {
+        "PKEY": "int(11)",
+        "KillerSideName": "varchar(255)",
+        "KillerCombatantName": "varchar(255)",
+        "KillerBlueOverFlight": "int(11)",
+        "KillerRedOverFlight": "int(11)",
+        "KillerBlueSupplyMovement": "int(11)",
+        "KillerRedSupplyMovement": "int(11)",
+        "KillerBlueForceMovement": "int(11)",
+        "KillerRedForceMovement": "int(11)"
+    },
+    "AirToAirEncounterMatrix": {
+        "Source_PKEY": "int(11)",
+        "AirToAirHighResCase_PKEY": "int(11)",
+        "InteractionSetId": "int(11)",
+        "BlueFlightId": "int(11)",
+        "RedFlightId": "int(11)",
+        "Objective": "decimal(18,6)"
+    },
+    "ObservationOutcome": {
+        "PKEY": "int(11)",
+        "Name": "varchar(255)"
+    },
+    "VictimEquipmentUserDefined": {
+        "VictimEquipment_PKEY": "int(11)",
+        "Types": "char(50)"
+    },
+    "DayCycle": {
+        "PKEY": "int(11)",
+        "DayCycleName": "varchar(255)"
+    },
+    "TypePipeline": {
+        "PKEY": "int(11)",
+        "TypePipelineName": "varchar(255)"
+    },
+    "Equipment": {
+        "PKEY": "int(11)",
+        "EquipmentName": "varchar(255)"
+    },
+    "EmptyNavalUnit": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)"
+    },
+    "AreaIsrSpecialEffectRegion": {
+        "Source_PKEY": "int(11)",
+        "SpecialEffectEvent_PKEY": "int(11)",
+        "IsrSide_PKEY": "int(11)",
+        "RegionId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Seq": "int(11)"
+    },
+    "NavalAssetType": {
+        "PKEY": "int(11)",
+        "NavalAssetTypeName": "varchar(255)"
+    },
+    "AirAssetSurfaceAssetEvent": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "AirAsset_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "Arrivals": "decimal(18,6)",
+        "Departures": "decimal(18,6)"
+    },
+    "AirUnit": {
+        "PKEY": "int(11)",
+        "AirUnitName": "varchar(255)",
+        "AirCommandName": "varchar(255)",
+        "OrigQty": "int(11)"
+    },
+    "KillerOwner": {
+        "PKEY": "int(11)",
+        "KillerOwner": "varchar(255)"
+    },
+    "SurfaceTarget": {
+        "PKEY": "int(11)",
+        "SurfaceTargetType": "varchar(255)"
+    },
+    "PackageStatusDetail": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "MetaPackage_PKEY": "int(11)",
+        "MetaPackageMission_PKEY": "int(11)",
+        "MetaPackageAirCommand_PKEY": "int(11)",
+        "MetaPackageStatus_PKEY": "int(11)",
+        "MetaPackageFailedPackage_PKEY": "int(11)",
+        "PackageMission_PKEY": "int(11)",
+        "PackageStatus_PKEY": "int(11)",
+        "PackageType_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "PlanningAirCommand_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "FlightOutcome_PKEY": "int(11)",
+        "PackageFlight_PKEY": "int(11)",
+        "FlightRequired_PKEY": "int(11)",
+        "FlightDependent_PKEY": "int(11)",
+        "PlanningMission_PKEY": "int(11)",
+        "PlanningType_PKEY": "int(11)",
+        "PackageStatusSequence": "int(11)",
+        "PackageId": "int(11)",
+        "NumTimesFlownForS2ACalibration": "int(11)",
+        "PrePlannedAtoFileLineNum": "varchar(255)",
+        "PrePlannedAtoFileName": "varchar(255)",
+        "MetaPackageTimeOnTarget": "decimal(18,6)",
+        "MetaPackageAtoFileLineNum": "varchar(255)",
+        "PackageTimeOnTarget": "decimal(18,6)",
+        "FailureSimTime": "decimal(18,6)"
+    },
+    "RunwayStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Runway_PKEY": "int(11)",
+        "RunwayId": "int(11)",
+        "EventId": "int(11)",
+        "InteractionId": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaUsableLength": "int(11)",
+        "DeltaRunwayCuts": "int(11)"
+    },
+    "ARRefuelPool": {
+        "PKEY": "int(11)",
+        "Name": "varchar(255)"
+    },
+    "MetaPackage": {
+        "PKEY": "int(11)",
+        "MetaPackageSortId": "int(11)",
+        "MetaPackageId": "varchar(255)",
+        "IsTemplate": "int(11)"
+    },
+    "ToNode": {
+        "PKEY": "int(11)",
+        "ToNodeName": "varchar(255)",
+        "OriginalToNodeName": "varchar(255)",
+        "ToNodeMode": "varchar(255)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)"
+    },
+    "NavalTripwireSegment": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "NavalTripwire_PKEY": "int(11)",
+        "StartLatitude": "decimal(18,6)",
+        "StartLongitude": "decimal(18,6)",
+        "EndLatitude": "decimal(18,6)",
+        "EndLongitude": "decimal(18,6)"
+    },
+    "AirMunt": {
+        "PKEY": "int(11)",
+        "AirMuntName": "varchar(255)",
+        "AirMuntFunction": "varchar(255)",
+        "AirMuntWeight": "decimal(18,6)",
+        "IsCounterMunt": "int(11)"
+    },
+    "UserDefinedDimensionValue": {
+        "PKEY": "int(11)",
+        "DimensionField_PKEY": "int(11)",
+        "FieldValue": "varchar(255)"
+    },
+    "IsrSensorMode": {
+        "PKEY": "int(11)",
+        "IsrSensorModeName": "varchar(255)"
+    },
+    "Communication": {
+        "PKEY": "int(11)",
+        "CommunicationName": "varchar(255)"
+    },
+    "GroundToGroundKill": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "VictimSurfaceAsset_PKEY": "int(11)",
+        "VictimSide_PKEY": "int(11)",
+        "VictimEquipment_PKEY": "int(11)",
+        "KillerSurfaceAsset_PKEY": "int(11)",
+        "KillerSide_PKEY": "int(11)",
+        "KillerEquipment_PKEY": "int(11)",
+        "ChemBioPackage_PKEY": "int(11)",
+        "ChemBioAgent_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "InteractionSetId": "int(11)",
+        "InteractionId": "int(11)",
+        "BattleId": "int(11)",
+        "BattleCycleId": "int(11)",
+        "EngagementId": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "TotalLosses": "decimal(18,6)",
+        "RepairableLosses": "decimal(18,6)",
+        "IncapacitatedLosses": "decimal(18,6)",
+        "NonRepairableLosses": "decimal(18,6)"
+    },
+    "CounterSpaceEngagement": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "CounterSpaceSystem_PKEY": "int(11)",
+        "OrbitalAsset_PKEY": "int(11)",
+        "OrbitalSystem_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "EventId": "int(11)"
+    },
+    "MaritimeMineClearingArea": {
+        "Source_PKEY": "int(11)",
+        "NavalMineClearingArea_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "RegionId": "int(11)",
+        "AreaName": "varchar(255)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Seq": "int(11)"
+    },
+    "Supplier": {
+        "PKEY": "int(11)",
+        "SupplierName": "varchar(255)",
+        "SupplierType": "varchar(255)"
+    },
+    "TerritoryCtrlInfluenceRegion": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "RegionId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Seq": "int(11)"
+    },
+    "KillerAirUnit": {
+        "PKEY": "int(11)",
+        "KillerAirUnitName": "varchar(255)",
+        "KillerAirCommandName": "varchar(255)",
+        "KillerOrigQty": "int(11)"
+    },
+    "DwManagerDatabaseServerSetting": {
+        "DwManager_PKEY": "int(11)",
+        "ServerType": "varchar(255)",
+        "SettingName": "varchar(255)",
+        "SettingValue": "varchar(255)"
+    },
+    "AirToSurfaceKill": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "KillerAircraft_PKEY": "int(11)",
+        "KillerSubMissionAirAsset_PKEY": "int(11)",
+        "KillerAirUnit_PKEY": "int(11)",
+        "KillerSide_PKEY": "int(11)",
+        "KillerMission_PKEY": "int(11)",
+        "KillerAirMunt_PKEY": "int(11)",
+        "VictimSurfaceAsset_PKEY": "int(11)",
+        "VictimSide_PKEY": "int(11)",
+        "VictimSurfaceTarget_PKEY": "int(11)",
+        "VictimAirUnit_PKEY": "int(11)",
+        "VictimState_PKEY": "int(11)",
+        "ChemBioPackage_PKEY": "int(11)",
+        "ChemBioAgent_PKEY": "int(11)",
+        "InteractionSetId": "int(11)",
+        "InteractionId": "int(11)",
+        "PackageId": "int(11)",
+        "FlightId": "int(11)",
+        "SubMissionFlightId": "int(11)",
+        "IsSecondaryKill": "int(11)",
+        "VictimIsFlight": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "VictimsKilled": "decimal(18,6)"
+    },
+    "AirToAirParticipant": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "ParentAircraft_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "AirToAirTactics_PKEY": "int(11)",
+        "AirC3State_PKEY": "int(11)",
+        "CloudCoverBand_PKEY": "int(11)",
+        "PlanningType_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "InteractionSetId": "int(11)",
+        "FlightGroupId": "int(11)",
+        "ParentFlightId": "int(11)",
+        "FlightId": "int(11)",
+        "OriginalNumber": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "SimTime": "decimal(18,6)",
+        "StartEngagementQty": "int(11)",
+        "EndEngagementQty": "int(11)",
+        "StartFlightQty": "int(11)",
+        "EndFlightQty": "int(11)",
+        "FuelConsumed": "decimal(18,6)"
+    },
+    "DwManagerCalibratedMemorySetting": {
+        "DwManager_PKEY": "int(11)",
+        "CalibratedMemorySettingMb": "int(11)",
+        "IsCalibration": "int(11)"
+    },
+    "AirAssetSummary": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "AirAsset_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "AirAssetConfiguration_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "OriginatingLocation_PKEY": "int(11)",
+        "SpecialEffectCause_PKEY": "int(11)",
+        "Scheduled": "int(11)",
+        "AlertStandDown": "int(11)",
+        "Flown": "int(11)",
+        "CancelledAA": "int(11)",
+        "CancelledAlertDone": "int(11)",
+        "CancelledPOL": "int(11)",
+        "CancelledMunt": "int(11)",
+        "CancelledBaseClosed": "int(11)",
+        "CancelledBaseMoved": "int(11)",
+        "CancelledBaseFuel": "int(11)",
+        "CancelledCommRule": "int(11)",
+        "CancelledInPort": "int(11)",
+        "CancelledLaunchMoving": "int(11)",
+        "CancelledTime": "int(11)",
+        "CancelledSubMsn": "int(11)",
+        "CancelledNotInRange": "int(11)",
+        "CancelledNotInTheater": "int(11)",
+        "CancelledIntel": "int(11)",
+        "CancelledRunwayDamage": "int(11)",
+        "CancelledRunwayTooShort": "int(11)",
+        "CancelledSeaState": "int(11)",
+        "CancelledShipDamage": "int(11)",
+        "CancelledWeather": "int(11)",
+        "CancelledEBODegrade": "int(11)",
+        "CancelledChemBioDegrade": "int(11)",
+        "CancelledTBMWarningDegrade": "int(11)",
+        "CancelledSpecialEffect": "int(11)",
+        "CancelledWaewFalloutEffect": "int(11)",
+        "CancelledLaunchersUnavailable": "int(11)",
+        "CancelledGrdUnitWrongState": "int(11)",
+        "CancelledDamageAssessment": "int(11)",
+        "CancelledPackageFailure": "int(11)",
+        "CancelledMetaPackageFailure": "int(11)",
+        "CancelledEndOfSim": "int(11)",
+        "CancelledTerritoryOverrun": "int(11)",
+        "CancelledTotal": "int(11)",
+        "PreTakeoffAbortAA": "int(11)",
+        "PreTakeoffAbortBaseFail": "int(11)",
+        "PreTakeoffAbortPkgFail": "int(11)",
+        "PreTakeoffAbortMetaPkgFail": "int(11)",
+        "PreTakeoffAbortTotal": "int(11)",
+        "AbortedAA": "int(11)",
+        "AbortedMunt": "int(11)",
+        "AbortedA2AFuel": "int(11)",
+        "AbortedCommRule": "int(11)",
+        "AbortedJoinTimeout": "int(11)",
+        "AbortedBaseFailure": "int(11)",
+        "AbortedGroup": "int(11)",
+        "AbortedPackageFailure": "int(11)",
+        "AbortedMetaPackageFailure": "int(11)",
+        "AbortedEndOfSim": "int(11)",
+        "AbortedTotal": "int(11)",
+        "AssetLimited": "int(11)",
+        "FailedTargetingIntel": "int(11)",
+        "FailedTargetingLocation": "int(11)",
+        "FailedTargetingWeather": "int(11)",
+        "FailedTargetingNoTarget": "int(11)",
+        "FailedTargetingTotal": "int(11)",
+        "NumAtTgt": "int(11)",
+        "NumReturn": "int(11)",
+        "A2ALosses": "int(11)",
+        "S2ALosses": "int(11)",
+        "A2SLossesPreFlight": "int(11)",
+        "A2SLossesPostFlight": "int(11)",
+        "TakeoffLosses": "int(11)",
+        "LandingLosses": "int(11)",
+        "EffectsLosses": "int(11)",
+        "MineLosses": "int(11)",
+        "TotalLosses": "int(11)",
+        "NumEnterMx": "int(11)",
+        "NumLeaveMx": "int(11)"
+    },
+    "AssetValue": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Asset_PKEY": "int(11)",
+        "ConsolidatedAsset_PKEY": "int(11)",
+        "Command_PKEY": "int(11)",
+        "InteractionType_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "QueryId": "int(11)",
+        "NumKilled": "decimal(18,6)",
+        "NumExpended": "decimal(18,6)",
+        "NumReturned": "decimal(18,6)",
+        "FlightTime": "decimal(18,6)"
+    },
+    "VictimAirMunt": {
+        "PKEY": "int(11)",
+        "VictimAirMuntName": "varchar(255)",
+        "VictimAirMuntFunction": "varchar(255)",
+        "VictimAirMuntWeight": "decimal(18,6)",
+        "VictimIsCounterMunt": "int(11)"
+    },
+    "TypeTalMission": {
+        "PKEY": "int(11)",
+        "TypeTalMissionName": "varchar(255)"
+    },
+    "AirToAirTactics": {
+        "PKEY": "int(11)",
+        "AirToAirTacticsName": "varchar(255)"
+    },
+    "SpecEffTypeKilled": {
+        "PKEY": "int(11)",
+        "KilledID": "varchar(255)"
+    },
+    "ExcursionState": {
+        "PKEY": "int(11)",
+        "Name": "varchar(255)"
+    },
+    "AirDefenseSiteStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "AirDefense_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaNumber": "int(11)"
+    },
+    "SupplyTrainDeliveryStatus": {
+        "Source_PKEY": "int(11)",
+        "DepartureDay_PKEY": "int(11)",
+        "ArrivalDay_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "DeliveryStatus_PKEY": "int(11)",
+        "OrigSurfaceAsset_PKEY": "int(11)",
+        "DestSurfaceAsset_PKEY": "int(11)",
+        "LandingZone_PKEY": "int(11)",
+        "SupplyTrain_PKEY": "int(11)",
+        "SupplyTrainId": "int(11)",
+        "DepartTime": "decimal(18,6)",
+        "StatusTime": "decimal(18,6)",
+        "AmountRequested": "int(11)",
+        "AmountGiven": "int(11)",
+        "TypeResource": "varchar(255)",
+        "Urgency": "varchar(255)"
+    },
+    "SpecEffElement": {
+        "PKEY": "int(11)",
+        "ElementID": "varchar(255)",
+        "ComponentID": "varchar(255)"
+    },
+    "DwManagerLockedTable": {
+        "DwManagerTable_PKEY": "int(11)",
+        "DwManager_PKEY": "int(11)"
+    },
+    "TargetSurfaceAsset": {
+        "PKEY": "int(11)",
+        "TargetSurfaceAssetName": "varchar(255)",
+        "TargetSurfaceAssetType": "varchar(255)",
+        "TargetSurfaceTargetType": "varchar(255)"
+    },
+    "VictimAircraftUserDefined": {
+        "VictimAircraft_PKEY": "int(11)",
+        "AircraftClass": "char(50)"
+    },
+    "VictimTarget": {
+        "PKEY": "int(11)",
+        "VictimTargetName": "varchar(255)",
+        "VictimTargetType": "varchar(255)"
+    },
+    "Tec": {
+        "PKEY": "int(11)",
+        "TecName": "varchar(255)",
+        "TecTypeName": "varchar(255)"
+    },
+    "NavAssetDetectSensor": {
+        "PKEY": "int(11)",
+        "SensorName": "varchar(255)"
+    },
+    "MissionPlanningSorties": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "PlanningAirCommand_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "AirApportionmentClass_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "InitialApportioned": "int(11)",
+        "Preplanned": "int(11)",
+        "FinalApportioned": "int(11)",
+        "PlanningEscortPkgFailure": "int(11)",
+        "TooLateToSchedule": "int(11)",
+        "Scheduled": "int(11)",
+        "ReallocFrom": "int(11)",
+        "ReallocTo": "int(11)"
+    },
+    "NavAssetDetectTgt": {
+        "PKEY": "int(11)",
+        "TargetName": "varchar(255)"
+    },
+    "VictimName": {
+        "PKEY": "int(11)",
+        "VictimName": "varchar(255)"
+    },
+    "DwManagerFilterFile": {
+        "DwManager_PKEY": "int(11)",
+        "FilterFileName": "varchar(255)"
+    },
+    "PlanningAirCommand": {
+        "PKEY": "int(11)",
+        "PlanningAirCommandName": "varchar(255)"
+    },
+    "AirCommandUserDefined": {
+        "AirCommand_PKEY": "int(11)",
+        "AirCmdGroup": "char(50)"
+    },
+    "VictimSiteType": {
+        "PKEY": "int(11)",
+        "VictimSiteTypeName": "varchar(255)"
+    },
+    "IsrSensor": {
+        "PKEY": "int(11)",
+        "IsrSensorName": "varchar(255)",
+        "NightCapable": "int(11)",
+        "DayCapable": "int(11)",
+        "CloudCapable": "int(11)",
+        "RealTime": "int(11)"
+    },
+    "FieldType": {
+        "PKEY": "int(11)",
+        "Name": "varchar(255)"
+    },
+    "LogNodeElement": {
+        "PKEY": "int(11)",
+        "LogNodeElementName": "varchar(255)"
+    },
+    "PlanExecTargetType": {
+        "PKEY": "int(11)",
+        "PlanExecTargetTypeName": "varchar(255)"
+    },
+    "GroundUnitStrength": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "GroundUnitType_PKEY": "int(11)",
+        "SuperiorCommand_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "GroundUnitState_PKEY": "int(11)",
+        "OrigStrength": "decimal(18,6)",
+        "FracStrength": "decimal(18,6)"
+    },
+    "MoppState": {
+        "PKEY": "int(11)",
+        "MoppStateName": "varchar(255)"
+    },
+    "NavalMineAdjudication": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "ParentSurfaceAsset_PKEY": "int(11)",
+        "NavalAssetType_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "NavalMineGroup_PKEY": "int(11)",
+        "NavalMinefield_PKEY": "int(11)",
+        "NavalMine_PKEY": "int(11)",
+        "InteractionId": "int(11)",
+        "TypeEncounter": "varchar(255)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "AdjTime": "decimal(18,6)"
+    },
+    "GroundUnitOrder": {
+        "PKEY": "int(11)",
+        "GroundUnitOrderName": "varchar(255)"
+    },
+    "KillerAircraft": {
+        "PKEY": "int(11)",
+        "KillerAircraftName": "varchar(255)",
+        "KillerMunitionType": "varchar(255)",
+        "MinLandingRunwayLength": "int(11)",
+        "MinMissionRunwayLength": "int(11)",
+        "MinDispersalRunwayLength": "int(11)"
+    },
+    "TbmDetectionSystem": {
+        "PKEY": "int(11)",
+        "TbmDetectionSystemName": "varchar(255)",
+        "TbmDetectionSystemTypeEnum": "varchar(255)"
+    },
+    "DwManagerTable": {
+        "PKEY": "int(11)",
+        "Name": "varchar(255)",
+        "TableType": "varchar(255)",
+        "WarehouseTableType": "varchar(255)",
+        "IsOptimizable": "int(11)"
+    },
+    "GroundEquipmentStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Equipment_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaNumber": "int(11)",
+        "Arrivals": "int(11)",
+        "Losses": "int(11)"
+    },
+    "AreaOfInterestRegion": {
+        "Source_PKEY": "int(11)",
+        "AreaOfInterest_PKEY": "int(11)",
+        "AreaOfInterestType_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "RegionId": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Seq": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)"
+    },
+    "FlightTargetComponent": {
+        "PKEY": "int(11)",
+        "FlightTargetComponentName": "varchar(255)"
+    },
+    "NavalMinefield": {
+        "PKEY": "int(11)",
+        "NavalMinefieldName": "varchar(255)",
+        "SideName": "varchar(255)",
+        "Area": "decimal(18,6)",
+        "TypeNavalMinefieldName": "varchar(255)"
+    },
+    "KillerMunition": {
+        "PKEY": "int(11)",
+        "KillerMunition": "varchar(255)"
+    },
+    "PlanEvent": {
+        "PKEY": "int(11)",
+        "PlanEventName": "varchar(255)"
+    },
+    "AirAssetInventoryState": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "AirAsset_PKEY": "int(11)",
+        "OperSurfaceAsset_PKEY": "int(11)",
+        "HomeSurfaceAsset_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "CurrentInventoryDelta": "int(11)",
+        "Idle": "int(11)",
+        "InMaintenance": "int(11)",
+        "Active": "int(11)",
+        "AirliftStop": "int(11)",
+        "Alert": "int(11)",
+        "InFlight": "int(11)",
+        "ChangingMOB": "int(11)",
+        "ReturningToMOB": "int(11)",
+        "Teleporting": "int(11)"
+    },
+    "NavalTripwire": {
+        "PKEY": "int(11)",
+        "TripwireName": "varchar(255)",
+        "TripwireSensorName": "varchar(255)",
+        "TripwireTypeTecName": "varchar(255)"
+    },
+    "TransShipElementStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "TransShipElement_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaNumber": "decimal(18,6)"
+    },
+    "DwManagerMemoryStatus": {
+        "DwManager_PKEY": "int(11)",
+        "FreeMemoryOnServerMb": "decimal(18,6)",
+        "AvailableMemoryOnServerMb": "decimal(18,6)"
+    },
+    "FlightOutcome": {
+        "PKEY": "int(11)",
+        "FlightOutcomeName": "varchar(255)"
+    },
+    "PackageStatus": {
+        "PKEY": "int(11)",
+        "PackageStatusName": "varchar(255)"
+    },
+    "NavalMineClearingAreaStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "NavalMineClearingArea_PKEY": "int(11)",
+        "NavalMineGroup_PKEY": "int(11)",
+        "NavalMinefield_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaUndetected": "int(11)",
+        "DeltaDetected": "int(11)",
+        "DeltaNeutralized": "int(11)"
+    },
+    "IsrTargetObservations": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "IsrSensor_PKEY": "int(11)",
+        "IsrSensorMode_PKEY": "int(11)",
+        "DayCycle_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "TypeIntelTarget_PKEY": "int(11)",
+        "IsrResolution_PKEY": "int(11)",
+        "IsrRequirement_PKEY": "int(11)",
+        "IsrPlatform_PKEY": "int(11)",
+        "ObservationValidity_PKEY": "int(11)",
+        "SuccessfulObs": "int(11)",
+        "FailedObsPdetect": "int(11)",
+        "FailedObsIsrJam": "int(11)",
+        "FailedObsWeather": "int(11)",
+        "FailedObsTargetMoved": "int(11)"
+    },
+    "ChildSurfaceAsset": {
+        "PKEY": "int(11)",
+        "ChildSurfaceAssetName": "varchar(255)",
+        "ChildSurfaceAssetType": "varchar(255)",
+        "ChildSurfaceTargetType": "varchar(255)"
+    },
+    "FromSide": {
+        "PKEY": "int(11)",
+        "FromSideName": "varchar(255)",
+        "FromCombatantName": "varchar(255)",
+        "FromBlueOverFlight": "int(11)",
+        "FromRedOverFlight": "int(11)",
+        "FromBlueSupplyMovement": "int(11)",
+        "FromRedSupplyMovement": "int(11)",
+        "FromBlueForceMovement": "int(11)",
+        "FromRedForceMovement": "int(11)"
+    },
+    "PhaseMeasureAircraftStatus": {
+        "Source_PKEY": "int(11)",
+        "PhaseMeasure_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "AirAsset_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "OperSurfaceAsset_PKEY": "int(11)",
+        "AircraftStatusRecType_PKEY": "int(11)",
+        "NumberOf": "decimal(18,6)"
+    },
+    "FactField": {
+        "PKEY": "int(11)",
+        "FactTable_PKEY": "int(11)",
+        "Name": "varchar(255)",
+        "FieldType_PKEY": "int(11)"
+    },
+    "AtbmSensorContour": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SignatureBand_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "StartLatitude": "decimal(18,6)",
+        "StartLongitude": "decimal(18,6)",
+        "Radius": "decimal(18,6)",
+        "Altitude": "decimal(18,6)",
+        "AltitudeLevel": "int(11)",
+        "Signature": "decimal(18,6)",
+        "SignatureLevel": "int(11)"
+    },
+    "Phase": {
+        "PKEY": "int(11)",
+        "PhaseName": "varchar(255)"
+    },
+    "FactTable": {
+        "PKEY": "int(11)",
+        "Name": "varchar(255)",
+        "IsLocked": "int(11)",
+        "IsOptimizable": "int(11)"
+    },
+    "DimensionFieldDataDict": {
+        "DimensionField_PKEY": "int(11)",
+        "DataDictId_PKEY": "int(11)"
+    },
+    "Consumer": {
+        "PKEY": "int(11)",
+        "ConsumerName": "varchar(255)",
+        "ConsumerType": "varchar(255)"
+    },
+    "ConsolidatedAsset": {
+        "PKEY": "int(11)",
+        "ConsolidatedAssetName": "varchar(255)",
+        "ConsolidatedAssetType": "varchar(255)"
+    },
+    "SideRegion": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "RegionId": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Seq": "int(11)"
+    },
+    "KillerAircraftUserDefined": {
+        "KillerAircraft_PKEY": "int(11)",
+        "AC1": "char(50)",
+        "AircraftClass": "char(50)"
+    },
+    "SurfJammerStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "SurfaceJammer_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaNumber": "int(11)"
+    },
+    "CAPElementState": {
+        "PKEY": "int(11)",
+        "Name": "varchar(255)"
+    },
+    "DCAPAreaRegion": {
+        "Source_PKEY": "int(11)",
+        "CAPType_PKEY": "int(11)",
+        "CAPOrbit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "AirCommand_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "DCAPRegionId": "int(11)",
+        "RegionId": "int(11)",
+        "CAPOrbitId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Seq": "int(11)"
+    },
+    "LandingZone": {
+        "PKEY": "int(11)",
+        "LandingZoneName": "varchar(255)"
+    },
+    "AircraftStatusRecType": {
+        "PKEY": "int(11)",
+        "RecordType": "varchar(255)"
+    },
+    "CargoTransfer": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Resource_PKEY": "int(11)",
+        "OrigSurfaceAsset_PKEY": "int(11)",
+        "DestSurfaceAsset_PKEY": "int(11)",
+        "AmountRequested": "int(11)",
+        "AmountDelivered": "int(11)",
+        "RequestTime": "decimal(18,6)"
+    },
+    "AirToSurfaceEngagement": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "KillerAircraft_PKEY": "int(11)",
+        "KillerSubMissionAirAsset_PKEY": "int(11)",
+        "KillerAirUnit_PKEY": "int(11)",
+        "KillerSide_PKEY": "int(11)",
+        "KillerMission_PKEY": "int(11)",
+        "KillerPlanningType_PKEY": "int(11)",
+        "VictimSurfaceAsset_PKEY": "int(11)",
+        "VictimSide_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "GroundUnitState_PKEY": "int(11)",
+        "GroundUnitType_PKEY": "int(11)",
+        "InteractionSetId": "int(11)",
+        "InteractionId": "int(11)",
+        "KillerPackageId": "int(11)",
+        "KillerFlightId": "int(11)",
+        "KillerSubMissionFlightId": "int(11)",
+        "OriginalNumber": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "SimTime": "decimal(18,6)",
+        "HoursDelay": "decimal(18,6)"
+    },
+    "TimeOfDay": {
+        "PKEY": "int(11)",
+        "Minute": "int(11)",
+        "Hour": "int(11)"
+    },
+    "Day": {
+        "PKEY": "int(11)",
+        "Day": "int(11)"
+    },
+    "VictimEquipment": {
+        "PKEY": "int(11)",
+        "VictimEquipmentName": "varchar(255)"
+    },
+    "OrbitalSystem": {
+        "PKEY": "int(11)",
+        "Name": "varchar(255)",
+        "Type": "varchar(255)"
+    },
+    "MastDepth": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "CycleEndTime": "decimal(18,6)",
+        "NavalDepth": "varchar(255)",
+        "Snorkeling": "int(11)",
+        "MastExposureTime": "decimal(18,6)"
+    },
+    "PackageType": {
+        "PKEY": "int(11)",
+        "PackageTypeName": "varchar(255)"
+    },
+    "DimensionTable": {
+        "PKEY": "int(11)",
+        "Name": "varchar(255)"
+    },
+    "FlightPlanExecSummary": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "PlanningAirCommand_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "PlanAirAssetConfig_PKEY": "int(11)",
+        "ExecAirAssetConfig_PKEY": "int(11)",
+        "PlanDefA2ALoad_PKEY": "int(11)",
+        "ExecDefA2ALoad_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "PackageId": "int(11)",
+        "FlightId": "int(11)",
+        "FlightGroupId": "int(11)",
+        "HasPlan": "int(11)",
+        "HasExec": "int(11)",
+        "OrigNumAc": "int(11)",
+        "FinalNumAc": "int(11)",
+        "Cancelled": "int(11)",
+        "Aborted": "int(11)",
+        "OffAlert": "int(11)",
+        "PlanStartLat": "decimal(18,6)",
+        "PlanStartLon": "decimal(18,6)",
+        "PlanFinalLat": "decimal(18,6)",
+        "PlanFinalLon": "decimal(18,6)",
+        "PlanStartDay": "decimal(18,6)",
+        "PlanEndDay": "decimal(18,6)",
+        "PlanDurationHrs": "decimal(18,6)",
+        "PlanAvgSpeed": "decimal(18,6)",
+        "PlanAvgAlt": "decimal(18,6)",
+        "PlanFriendlyDurationHrs": "decimal(18,6)",
+        "PlanFriendlyAvgSpeed": "decimal(18,6)",
+        "PlanFriendlyAvgAltitude": "decimal(18,6)",
+        "PlanHostileDurationHrs": "decimal(18,6)",
+        "PlanHostileAvgSpeed": "decimal(18,6)",
+        "PlanHostileAvgAltitude": "decimal(18,6)",
+        "PlanHostileAreaTargets": "int(11)",
+        "PlanOrbitTargets": "int(11)",
+        "PlanSurveillanceTargets": "int(11)",
+        "PlanSurfaceTargets": "int(11)",
+        "PlanRefuelings": "int(11)",
+        "ExecStartLat": "decimal(18,6)",
+        "ExecStartLon": "decimal(18,6)",
+        "ExecFinalLat": "decimal(18,6)",
+        "ExecFinalLon": "decimal(18,6)",
+        "ExecStartDay": "decimal(18,6)",
+        "ExecEndDay": "decimal(18,6)",
+        "ExecDurationHrs": "decimal(18,6)",
+        "ExecAvgSpeed": "decimal(18,6)",
+        "ExecAvgAlt": "decimal(18,6)",
+        "ExecFriendlyDurationHrs": "decimal(18,6)",
+        "ExecFriendlyAvgSpeed": "decimal(18,6)",
+        "ExecFriendlyAvgAltitude": "decimal(18,6)",
+        "ExecHostileDurationHrs": "decimal(18,6)",
+        "ExecHostileAvgSpeed": "decimal(18,6)",
+        "ExecHostileAvgAltitude": "decimal(18,6)",
+        "ExecHostileAreaTargets": "int(11)",
+        "ExecOrbitTargets": "int(11)",
+        "ExecSurveillanceTargets": "int(11)",
+        "ExecSurfaceTargets": "int(11)",
+        "ExecRefuelings": "int(11)"
+    },
+    "SupplyRequirement": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Resource_PKEY": "int(11)",
+        "OrigSysResourceMgr_PKEY": "int(11)",
+        "SysResourceMgr_PKEY": "int(11)",
+        "OrigSurfaceAsset_PKEY": "int(11)",
+        "DestSurfaceAsset_PKEY": "int(11)",
+        "OnloadSurfaceAsset_PKEY": "int(11)",
+        "OffloadSurfaceAsset_PKEY": "int(11)",
+        "LandingZone_PKEY": "int(11)",
+        "AssaultCraft_PKEY": "int(11)",
+        "DeliveryArrived": "int(11)",
+        "AmountRequested": "int(11)",
+        "AmountDeliveredOffload": "int(11)",
+        "AmountDeliveredDest": "int(11)",
+        "RequestTime": "decimal(18,6)",
+        "ArrivalTimeOffload": "decimal(18,6)",
+        "ArrivalTimeDest": "decimal(18,6)",
+        "Urgency": "varchar(255)",
+        "SplyReqtId": "int(11)",
+        "AirliftPriority": "decimal(18,6)",
+        "MinTimeGain": "decimal(18,6)",
+        "MaxTimeGain": "decimal(18,6)",
+        "EstSurfaceDeliveryTime": "decimal(18,6)",
+        "EstAirliftDeliveryTime": "decimal(18,6)"
+    },
+    "NavalMineGroup": {
+        "PKEY": "int(11)",
+        "NavalMineGroupName": "varchar(255)",
+        "NavalMinefieldName": "varchar(255)",
+        "TypeNavalMineName": "varchar(255)"
+    },
+    "EmbarkReason": {
+        "PKEY": "int(11)",
+        "EmbarkReasonName": "varchar(255)"
+    },
+    "DwManagerParseTime": {
+        "DwManager_PKEY": "int(11)",
+        "TotalTime": "decimal(18,6)"
+    },
+    "GroundUnitStatus": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "GroundUnitType_PKEY": "int(11)",
+        "SuperiorCommand_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Icon_PKEY": "int(11)",
+        "FilterObject_PKEY": "int(11)",
+        "GroundUnitState_PKEY": "int(11)",
+        "MoppState_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "StartLatitude": "decimal(18,6)",
+        "StartLongitude": "decimal(18,6)",
+        "EndLatitude": "decimal(18,6)",
+        "EndLongitude": "decimal(18,6)",
+        "BlueTerrControlStatus": "varchar(255)",
+        "RedTerrControlStatus": "varchar(255)",
+        "TerrControlState": "varchar(255)",
+        "CurrStrength": "decimal(18,6)",
+        "FracOrigStrength": "decimal(18,6)",
+        "FracDeployedStrength": "decimal(18,6)",
+        "FracStagedStrength": "decimal(18,6)",
+        "CurrDaysOnline": "decimal(18,6)",
+        "CurrDaysInCombat": "decimal(18,6)",
+        "ReconstDaysRemaining": "decimal(18,6)",
+        "LossRate": "decimal(18,6)",
+        "FracAtHigherMoppState": "decimal(18,6)",
+        "IsEmbarked": "int(11)",
+        "IsInBattle": "int(11)"
+    },
+    "OrbitalAsset": {
+        "PKEY": "int(11)",
+        "OrbAssetName": "varchar(255)",
+        "OrbAssetType": "varchar(255)"
+    },
+    "ParentSurfaceAsset": {
+        "PKEY": "int(11)",
+        "ParentSurfaceAssetName": "varchar(255)",
+        "ParentSurfaceAssetType": "varchar(255)",
+        "ParentSurfaceTargetType": "varchar(255)"
+    },
+    "OriginatingLocation": {
+        "PKEY": "int(11)",
+        "OriginatingLocationName": "varchar(255)",
+        "OriginatingLocationType": "varchar(255)"
+    },
+    "MaritimePursuitRegion": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "RegionId": "int(11)",
+        "AreaName": "varchar(255)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Seq": "int(11)"
+    },
+    "VictimPlanningType": {
+        "PKEY": "int(11)",
+        "VictimIsPrePlanned": "int(11)",
+        "VictimPlanningType": "varchar(255)"
+    },
+    "FlightTarget": {
+        "PKEY": "int(11)",
+        "FlightTargetName": "varchar(255)",
+        "FlightTargetType": "varchar(255)",
+        "FlightMCATarget": "varchar(255)"
+    },
+    "IsrRequirement": {
+        "PKEY": "int(11)",
+        "IsrRequirementName": "varchar(255)",
+        "IsrRequirementMask": "int(11)"
+    },
+    "PhaseMeasure": {
+        "PKEY": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "PhaseName": "varchar(255)",
+        "PhaseSequence": "int(11)",
+        "IsCDay": "int(11)",
+        "IsDDay": "int(11)"
+    },
+    "AirAssetInventoryFlight": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "AirAsset_PKEY": "int(11)",
+        "OperSurfaceAsset_PKEY": "int(11)",
+        "HomeSurfaceAsset_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "InventoryTransType_PKEY": "int(11)",
+        "FlightId": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "InFlightDelta": "int(11)"
+    },
+    "FactTableDimensions": {
+        "PKEY": "int(11)",
+        "FactTable_PKEY": "int(11)",
+        "DimensionTable_PKEY": "int(11)",
+        "FactField": "varchar(255)"
+    },
+    "TransShipElement": {
+        "PKEY": "int(11)",
+        "TransShipElementName": "varchar(255)"
+    },
+    "EmconState": {
+        "PKEY": "int(11)",
+        "EmconStateName": "varchar(255)"
+    },
+    "ObvMissionExecutedSorties": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "ObvMissionEnum_PKEY": "int(11)",
+        "Tec_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "OffboardVehicle_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "Activated": "int(11)",
+        "CancelledOpTime": "int(11)",
+        "CancelledResources": "int(11)",
+        "CancelledVehicle": "int(11)",
+        "Completed": "int(11)",
+        "CompletedSunk": "int(11)",
+        "LostSunk": "int(11)"
+    },
+    "GroundBattleStatus": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "BattleId": "int(11)",
+        "BattleCycleId": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Seq": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)"
+    },
+    "Source": {
+        "PKEY": "int(11)",
+        "Scenario": "varchar(255)",
+        "Rep": "int(11)"
+    },
+    "TransportingAsset": {
+        "PKEY": "int(11)",
+        "TransportingAssetName": "varchar(255)",
+        "TransportingAssetType": "varchar(255)"
+    },
+    "KillerName": {
+        "PKEY": "int(11)",
+        "KillerName": "varchar(255)"
+    },
+    "SurfaceToAirKill": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "KillerAirDefense_PKEY": "int(11)",
+        "KillerAirDefMunt_PKEY": "int(11)",
+        "KillerSide_PKEY": "int(11)",
+        "KillerSurfaceAsset_PKEY": "int(11)",
+        "IadsState_PKEY": "int(11)",
+        "RemoteEngageType_PKEY": "int(11)",
+        "VictimTarget_PKEY": "int(11)",
+        "VictimAirUnit_PKEY": "int(11)",
+        "VictimAircraft_PKEY": "int(11)",
+        "VictimSide_PKEY": "int(11)",
+        "VictimMission_PKEY": "int(11)",
+        "InteractionSetId": "int(11)",
+        "InteractionId": "int(11)",
+        "VictimFlightId": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "VictimsKilled": "int(11)"
+    },
+    "WaewSide": {
+        "PKEY": "int(11)",
+        "WaewSideName": "varchar(255)",
+        "WaewCombatantName": "varchar(255)",
+        "WaewBlueOverFlight": "int(11)",
+        "WaewRedOverFlight": "int(11)",
+        "WaewBlueSupplyMovement": "int(11)",
+        "WaewRedSupplyMovement": "int(11)",
+        "WaewBlueForceMovement": "int(11)",
+        "WaewRedForceMovement": "int(11)"
+    },
+    "OrbitalAssetSystemStatus": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "OrbitalAsset_PKEY": "int(11)",
+        "OrbitalSystem_PKEY": "int(11)",
+        "OrbitalAssetState_PKEY": "int(11)",
+        "OrbitalAssetSystemState_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)"
+    },
+    "ShipSummary": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "NavalAssetType_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "NavalFunctionalArea_PKEY": "int(11)",
+        "DayStart": "decimal(18,6)"
+    },
+    "IsrAoiObsOfGridCell": {
+        "Source_PKEY": "int(11)",
+        "IsrPlatform_PKEY": "int(11)",
+        "IsrSensor_PKEY": "int(11)",
+        "IsrSensorMode_PKEY": "int(11)",
+        "DayCycle_PKEY": "int(11)",
+        "IsrGridCell_PKEY": "int(11)",
+        "AreaOfInterest_PKEY": "int(11)",
+        "AreaOfInterestType_PKEY": "int(11)",
+        "IsrResolution_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)"
+    },
+    "PlanningType": {
+        "PKEY": "int(11)",
+        "IsPrePlanned": "int(11)",
+        "PlanningType": "varchar(255)"
+    },
+    "LaunchPadStatus": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "LaunchPad_PKEY": "int(11)",
+        "LaunchPadState_PKEY": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "OnHandAmount": "int(11)"
+    },
+    "AirPlanSorties": {
+        "Source_PKEY": "int(11)",
+        "AirPlanCycle_PKEY": "int(11)",
+        "AirAsset_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "PlanningAirCommand_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "AirApportionmentClass_PKEY": "int(11)",
+        "OriginatingLocation_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "InitialApportioned": "int(11)",
+        "Preplanned": "int(11)",
+        "FinalApportioned": "int(11)",
+        "PlanningEscortPkgFailure": "int(11)",
+        "TooLateToSchedule": "int(11)",
+        "Scheduled": "int(11)",
+        "ReallocFrom": "int(11)",
+        "ReallocTo": "int(11)",
+        "AlertStandDown": "int(11)",
+        "Flown": "int(11)",
+        "CancelledAA": "int(11)",
+        "CancelledAlertDone": "int(11)",
+        "CancelledPOL": "int(11)",
+        "CancelledMunt": "int(11)",
+        "CancelledBaseClosed": "int(11)",
+        "CancelledBaseMoved": "int(11)",
+        "CancelledBaseFuel": "int(11)",
+        "CancelledCommRule": "int(11)",
+        "CancelledInPort": "int(11)",
+        "CancelledLaunchMoving": "int(11)",
+        "CancelledTime": "int(11)",
+        "CancelledSubMsn": "int(11)",
+        "CancelledNotInRange": "int(11)",
+        "CancelledNotInTheater": "int(11)",
+        "CancelledIntel": "int(11)",
+        "CancelledRunwayDamage": "int(11)",
+        "CancelledRunwayTooShort": "int(11)",
+        "CancelledSeaState": "int(11)",
+        "CancelledShipDamage": "int(11)",
+        "CancelledWeather": "int(11)",
+        "CancelledEBODegrade": "int(11)",
+        "CancelledChemBioDegrade": "int(11)",
+        "CancelledTBMWarningDegrade": "int(11)",
+        "CancelledSpecialEffect": "int(11)",
+        "CancelledWaewFalloutEffect": "int(11)",
+        "CancelledLaunchersUnavailable": "int(11)",
+        "CancelledGrdUnitWrongState": "int(11)",
+        "CancelledDamageAssessment": "int(11)",
+        "CancelledPackageFailure": "int(11)",
+        "CancelledMetaPackageFailure": "int(11)",
+        "CancelledEndOfSim": "int(11)",
+        "CancelledTerritoryOverrun": "int(11)",
+        "CancelledTotal": "int(11)",
+        "PreTakeoffAbortAA": "int(11)",
+        "PreTakeoffAbortBaseFail": "int(11)",
+        "PreTakeoffAbortPkgFail": "int(11)",
+        "PreTakeoffAbortMetaPkgFail": "int(11)",
+        "PreTakeoffAbortTotal": "int(11)",
+        "LostOnTakeoff": "int(11)",
+        "AssetLimited": "int(11)",
+        "A2SLossesPreFlight": "int(11)"
+    },
+    "GroundCombatArc": {
+        "Source_PKEY": "int(11)",
+        "GroundCombatSubArc_PKEY": "int(11)",
+        "SubArcId": "int(11)",
+        "SegmentSeqNum": "int(11)"
+    },
+    "DoeFactor": {
+        "PKEY": "int(11)",
+        "FactorName": "varchar(255)"
+    },
+    "ShelterStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Shelter_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaNumber": "decimal(18,6)"
+    },
+    "NavalBase": {
+        "PKEY": "int(11)",
+        "NavalBaseName": "varchar(255)",
+        "NavalBaseType": "varchar(255)",
+        "NavalBaseTargetType": "varchar(255)"
+    },
+    "SsmBaseOrder": {
+        "PKEY": "int(11)",
+        "SsmBaseOrderName": "varchar(255)"
+    },
+    "NavalBaseBerthCapacityStatus": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "MaxBerthCap": "decimal(18,6)",
+        "CurrentBerthCap": "decimal(18,6)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)"
+    },
+    "MaritimeNetworkArc": {
+        "PKEY": "int(11)",
+        "ArcName": "varchar(255)",
+        "Width": "decimal(18,6)"
+    },
+    "MaintenanceAlternative": {
+        "PKEY": "int(11)",
+        "MaintenanceAlternativeName": "varchar(255)"
+    },
+    "MaritimeRegion": {
+        "PKEY": "int(11)",
+        "RegionName": "varchar(255)"
+    },
+    "CloudCoverBand": {
+        "PKEY": "int(11)",
+        "CloudCoverBandName": "varchar(255)"
+    },
+    "CommunicationElement": {
+        "PKEY": "int(11)",
+        "CommunicationElementName": "varchar(255)"
+    },
+    "NavAssetDetectSource": {
+        "PKEY": "int(11)",
+        "SourceType": "varchar(255)",
+        "SourceName": "varchar(255)"
+    },
+    "ResourceStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Resource_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaNumber": "decimal(18,6)"
+    },
+    "AttackerSurfaceAsset": {
+        "PKEY": "int(11)",
+        "AttackerSurfaceAssetName": "varchar(255)",
+        "AttackerSurfaceAssetType": "varchar(255)",
+        "AttackerSurfaceTargetType": "varchar(255)"
+    },
+    "Runway": {
+        "PKEY": "int(11)",
+        "OriginalLength": "int(11)"
+    },
+    "EmbarkedElement": {
+        "PKEY": "int(11)",
+        "EmbarkedElementName": "varchar(255)",
+        "EmbarkedElementType": "varchar(255)"
+    },
+    "OrigSurfaceAsset": {
+        "PKEY": "int(11)",
+        "OrigSurfaceAssetName": "varchar(255)",
+        "OrigSurfaceAssetType": "varchar(255)",
+        "OrigSurfaceTargetType": "varchar(255)"
+    },
+    "ChildSysResourceMgr": {
+        "PKEY": "int(11)",
+        "ChildSysResourceMgrName": "varchar(255)"
+    },
+    "TbmEllipse": {
+        "Source_PKEY": "int(11)",
+        "TbmDetectionSystem_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "AirAsset_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "FlightId": "int(11)",
+        "SemiMajorAxis": "decimal(18,6)",
+        "SemiMinorAxis": "decimal(18,6)",
+        "CenterLatitude": "decimal(18,6)",
+        "CenterLongitude": "decimal(18,6)",
+        "Heading": "decimal(18,6)",
+        "SimTime": "decimal(18,6)"
+    },
+    "OrbitalAssetSystemState": {
+        "PKEY": "int(11)",
+        "OrbitalAssetSystemStateName": "varchar(255)"
+    },
+    "IsrSide": {
+        "PKEY": "int(11)",
+        "IsrSideName": "varchar(255)",
+        "IsrCombatantName": "varchar(255)",
+        "IsrBlueOverFlight": "int(11)",
+        "IsrRedOverFlight": "int(11)",
+        "IsrBlueSupplyMovement": "int(11)",
+        "IsrRedSupplyMovement": "int(11)",
+        "IsrBlueForceMovement": "int(11)",
+        "IsrRedForceMovement": "int(11)"
+    },
+    "DimensionField": {
+        "PKEY": "int(11)",
+        "DimensionTable_PKEY": "int(11)",
+        "Name": "varchar(255)",
+        "FieldType_PKEY": "int(11)"
+    },
+    "LogNodeElementStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "LogNodeElement_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaNumber": "decimal(18,6)"
+    },
+    "SurfaceToAirShotSummary": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "KillerAirDefense_PKEY": "int(11)",
+        "KillerAirDefMunt_PKEY": "int(11)",
+        "KillerSide_PKEY": "int(11)",
+        "KillerSurfaceAsset_PKEY": "int(11)",
+        "IadsState_PKEY": "int(11)",
+        "RemoteEngageType_PKEY": "int(11)",
+        "VictimTarget_PKEY": "int(11)",
+        "VictimAirUnit_PKEY": "int(11)",
+        "VictimAircraft_PKEY": "int(11)",
+        "VictimSide_PKEY": "int(11)",
+        "VictimMission_PKEY": "int(11)",
+        "KillerShots": "int(11)",
+        "ShotsCountered": "int(11)",
+        "NumberOfVictimsLost": "int(11)"
+    },
+    "IsrResolution": {
+        "PKEY": "int(11)",
+        "IsrResolutionName": "varchar(255)"
+    },
+    "FactFieldSize": {
+        "FactField_PKEY": "int(11)",
+        "Size": "int(11)"
+    },
+    "SupplyTrainLocation": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Icon_PKEY": "int(11)",
+        "OrigSurfaceAsset_PKEY": "int(11)",
+        "DestSurfaceAsset_PKEY": "int(11)",
+        "SupportSysResourceMgr_PKEY": "int(11)",
+        "SupplyTrain_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "SupplyTrainId": "int(11)",
+        "IsAirliftCargoSupplyTrain": "int(11)",
+        "HasSufficientFuel": "int(11)",
+        "IsFuelDelayed": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "StartLatitude": "decimal(18,6)",
+        "StartLongitude": "decimal(18,6)",
+        "EndLatitude": "decimal(18,6)",
+        "EndLongitude": "decimal(18,6)",
+        "BlueTerrControlStatus": "varchar(255)",
+        "RedTerrControlStatus": "varchar(255)",
+        "TerrControlState": "varchar(255)"
+    },
+    "NavalUnitDest": {
+        "PKEY": "int(11)",
+        "NavalUnitDestType": "varchar(255)",
+        "NavalUnitDestName": "varchar(255)"
+    },
+    "TypeNavalWeapon": {
+        "PKEY": "int(11)",
+        "TypeWeaponName": "varchar(255)"
+    },
+    "FlightRequired": {
+        "PKEY": "int(11)",
+        "FlightRequiredName": "varchar(255)"
+    },
+    "ScriptedOrbitalAssetState": {
+        "PKEY": "int(11)",
+        "ScriptedOrbitalAssetStateName": "varchar(255)"
+    },
+    "WaewWindSpeed": {
+        "PKEY": "int(11)",
+        "WaewWindSpeedName": "varchar(255)"
+    },
+    "MaritimeProsecutionEvent": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "MaritimeAttacker_PKEY": "int(11)",
+        "MaritimeAttackerOwner_PKEY": "int(11)",
+        "NavalAssetType_PKEY": "int(11)",
+        "AttackerSurfaceAsset_PKEY": "int(11)",
+        "KillerSide_PKEY": "int(11)",
+        "TargetSurfaceAsset_PKEY": "int(11)",
+        "VictimSide_PKEY": "int(11)",
+        "ProsecutionEventReason_PKEY": "int(11)",
+        "ProsecutionEvent": "int(11)",
+        "TypeTargetName": "varchar(255)",
+        "Shots": "int(11)",
+        "TypeWeaponName": "varchar(255)",
+        "Outcome": "varchar(255)",
+        "EventSequence": "int(11)",
+        "EventTime": "decimal(18,6)",
+        "QueryId": "int(11)"
+    },
+    "GroundWarPhaseLine": {
+        "Source_PKEY": "int(11)",
+        "GroundWarPhase_PKEY": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)"
+    },
+    "ArrivalDay": {
+        "PKEY": "int(11)",
+        "ArrivalDay": "int(11)"
+    },
+    "AirToSurfaceStandardTargetHit": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "KillerAircraft_PKEY": "int(11)",
+        "KillerSubMissionAirAsset_PKEY": "int(11)",
+        "KillerAirUnit_PKEY": "int(11)",
+        "KillerSide_PKEY": "int(11)",
+        "KillerMission_PKEY": "int(11)",
+        "KillerAirMunt_PKEY": "int(11)",
+        "VictimSurfaceAsset_PKEY": "int(11)",
+        "VictimSide_PKEY": "int(11)",
+        "VictimStandardTarget_PKEY": "int(11)",
+        "InteractionId": "int(11)",
+        "FlightId": "int(11)",
+        "SubMissionFlightId": "int(11)",
+        "VictimHits": "int(11)"
+    },
+    "FuelSystemStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "FuelSystem_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaNumber": "decimal(18,6)"
+    },
+    "AirbaseFuelDegrade": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "SortieDegrade": "decimal(18,6)",
+        "MxCapabilityMult": "decimal(18,6)"
+    },
+    "IsrTargetRequirementStatus": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "IsrPlatform_PKEY": "int(11)",
+        "IsrSensor_PKEY": "int(11)",
+        "IsrResolution_PKEY": "int(11)",
+        "IsrRequirement_PKEY": "int(11)",
+        "TypeIntelTarget_PKEY": "int(11)",
+        "InTheater": "decimal(18,6)",
+        "Discovered": "decimal(18,6)",
+        "RevisitRequirementsMet": "decimal(18,6)",
+        "StrikeRequirementRequests": "int(11)",
+        "StrikeRequirementsMet": "int(11)",
+        "AssessmentRequests": "int(11)",
+        "AssessmentsMet": "int(11)",
+        "Unassessed": "decimal(18,6)"
+    },
+    "AirToAirParticipantMatrix": {
+        "Source_PKEY": "int(11)",
+        "InteractionSetId": "int(11)",
+        "KillerRecordId": "int(11)",
+        "KillerFlightId": "int(11)",
+        "VictimRecordId": "int(11)",
+        "VictimFlightId": "int(11)"
+    },
+    "DwQueryEstimateType": {
+        "PKEY": "int(11)",
+        "Name": "varchar(255)"
+    },
+    "VictimAirDefense": {
+        "PKEY": "int(11)",
+        "VictimAirDefenseName": "varchar(255)",
+        "VictimAirDefenseRefireTime": "decimal(18,6)",
+        "TrkRadarCapable": "int(11)",
+        "AcqRadarCapable": "int(11)",
+        "EwRadarCapable": "int(11)",
+        "IsDecoy": "int(11)"
+    },
+    "AirToSurfaceStandardTargetShot": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "KillerAircraft_PKEY": "int(11)",
+        "KillerSubMissionAirAsset_PKEY": "int(11)",
+        "KillerAirUnit_PKEY": "int(11)",
+        "KillerSide_PKEY": "int(11)",
+        "KillerMission_PKEY": "int(11)",
+        "KillerAirMunt_PKEY": "int(11)",
+        "InteractionId": "int(11)",
+        "FlightId": "int(11)",
+        "SubMissionFlightId": "int(11)",
+        "KillerShots": "int(11)"
+    },
+    "AirbaseDamageAssessEvent": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "DamageAssessEventType_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "Degrade": "decimal(18,6)",
+        "DamageAssessmentTimeInDays": "decimal(18,6)",
+        "TbmWarningTimeInDays": "decimal(18,6)",
+        "MoppTimeInDays": "decimal(18,6)",
+        "ChemBioDegradeiTimeInDays": "decimal(18,6)",
+        "TerrCtrlClosureTimeInDays": "decimal(18,6)",
+        "ActivatedTimeInDays": "decimal(18,6)",
+        "LostTimeInDays": "decimal(18,6)"
+    },
+    "NavalAssetFormation": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "NavalFormationStation_PKEY": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "Bearing": "decimal(18,6)",
+        "FormationRange": "decimal(18,6)"
+    },
+    "SpecialEffectEvent": {
+        "PKEY": "int(11)",
+        "SpecEffEventName": "varchar(255)",
+        "SpecEffCauseName": "varchar(255)",
+        "ProbSuccess": "decimal(18,6)"
+    },
+    "NavalBaseElement": {
+        "PKEY": "int(11)",
+        "NavalBaseElementName": "varchar(255)"
+    },
+    "VictimSurfaceTarget": {
+        "PKEY": "int(11)",
+        "VictimSurfaceTargetType": "varchar(255)"
+    },
+    "SurfaceAssetHierarchy": {
+        "Source_PKEY": "int(11)",
+        "ParentSurfaceAsset_PKEY": "int(11)",
+        "ChildSurfaceAsset_PKEY": "int(11)",
+        "ChildSurfaceAssetType_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)"
+    },
+    "GroundWarPhase": {
+        "PKEY": "int(11)",
+        "PhaseName": "varchar(255)"
+    },
+    "TypeSpecEff": {
+        "PKEY": "int(11)",
+        "TypeEffID": "varchar(255)"
+    },
+    "VictimSurfaceAsset": {
+        "PKEY": "int(11)",
+        "VictimSurfaceAssetName": "varchar(255)",
+        "VictimSurfaceAssetType": "varchar(255)",
+        "VictimSurfaceTargetType": "varchar(255)"
+    },
+    "Storage": {
+        "PKEY": "int(11)",
+        "StorageName": "varchar(255)"
+    },
+    "AirUnitStatus": {
+        "Source_PKEY": "int(11)",
+        "AirAsset_PKEY": "int(11)",
+        "HomeSurfaceAsset_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)"
+    },
+    "DwManagerTableHistory": {
+        "DwManager_PKEY": "int(11)",
+        "DwManagerTable_PKEY": "int(11)",
+        "DwQueryType_PKEY": "int(11)",
+        "QueryId": "int(11)",
+        "SourceLineNum": "int(11)",
+        "QueryCnt": "int(11)",
+        "QueryTime": "decimal(18,6)"
+    },
+    "AirPlanCycle": {
+        "PKEY": "int(11)",
+        "CycleId": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)"
+    },
+    "AirCommandGroup": {
+        "PKEY": "int(11)",
+        "Name": "varchar(255)"
+    },
+    "CounterSpaceSystem": {
+        "PKEY": "int(11)",
+        "CounterSpaceSystemName": "varchar(255)"
+    },
+    "LaunchPadState": {
+        "PKEY": "int(11)",
+        "LaunchPadStateName": "varchar(255)"
+    },
+    "ObvMissionPlanningSorties": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "ObvMissionEnum_PKEY": "int(11)",
+        "Tec_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "OffboardVehicle_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "Scheduled": "int(11)"
+    },
+    "FlightDirectedEnergy": {
+        "Source_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "AirMunt_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "PackageId": "int(11)",
+        "FlightGroupId": "int(11)",
+        "FlightId": "int(11)",
+        "ElementId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "CurrNumber": "decimal(18,6)"
+    },
+    "KillerAirMunt": {
+        "PKEY": "int(11)",
+        "KillerAirMuntName": "varchar(255)",
+        "KillerAirMuntFunction": "varchar(255)",
+        "KillerAirMuntWeight": "decimal(18,6)",
+        "KillerIsCounterMunt": "int(11)"
+    },
+    "MaritimeProsecutionKill": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "MaritimeAttacker_PKEY": "int(11)",
+        "MaritimeAttackerOwner_PKEY": "int(11)",
+        "NavalAssetType_PKEY": "int(11)",
+        "AttackerSurfaceAsset_PKEY": "int(11)",
+        "KillerSide_PKEY": "int(11)",
+        "TargetSurfaceAsset_PKEY": "int(11)",
+        "VictimSide_PKEY": "int(11)",
+        "TypeNavalWeapon_PKEY": "int(11)",
+        "SurfaceTarget_PKEY": "int(11)",
+        "ProsecutionEvent": "int(11)",
+        "TypeTargetName": "varchar(255)",
+        "StartTime": "decimal(18,6)",
+        "SalvoSize": "int(11)",
+        "Hits": "int(11)",
+        "NumberKilled": "decimal(18,6)"
+    },
+    "ShipStatus": {
+        "Source_PKEY": "int(11)",
+        "ChildSurfaceAsset_PKEY": "int(11)",
+        "NavalAssetType_PKEY": "int(11)",
+        "ParentSurfaceAsset_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "NavalFunctionalArea_PKEY": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "CurrNumber": "decimal(18,6)",
+        "OutOfAction": "int(11)"
+    },
+    "GroundUnitCombatDegrade": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "CombatAdvanceDegrade": "decimal(18,6)",
+        "CombatParticipationDegrade": "decimal(18,6)"
+    },
+    "AirRefuelCycle": {
+        "PKEY": "int(11)",
+        "CycleId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)"
+    },
+    "KillerPlanningType": {
+        "PKEY": "int(11)",
+        "KillerIsPrePlanned": "int(11)",
+        "KillerPlanningType": "varchar(255)"
+    },
+    "RearAreaNetworkArcStatus": {
+        "Source_PKEY": "int(11)",
+        "FromNode_PKEY": "int(11)",
+        "FromSide_PKEY": "int(11)",
+        "ToNode_PKEY": "int(11)",
+        "ToSide_PKEY": "int(11)",
+        "Arc_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "FromNodeBlueTerrControlStatus": "varchar(255)",
+        "FromNodeRedTerrControlStatus": "varchar(255)",
+        "FromNodeTerrControlState": "varchar(255)",
+        "ToNodeBlueTerrControlStatus": "varchar(255)",
+        "ToNodeRedTerrControlStatus": "varchar(255)",
+        "ToNodeTerrControlState": "varchar(255)"
+    },
+    "CommunicationElementStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "CommunicationElement_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaNumber": "int(11)"
+    },
+    "NavalMineGroupStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "NavalMineGroup_PKEY": "int(11)",
+        "NavalMinefield_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaUndetected": "int(11)",
+        "DeltaDetected": "int(11)",
+        "DeltaNeutralized": "int(11)"
+    },
+    "AssaultWave": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "OffloadSurfaceAsset_PKEY": "int(11)",
+        "OnloadSurfaceAsset_PKEY": "int(11)",
+        "OnloadUnitSurfaceAsset_PKEY": "int(11)",
+        "Assault_PKEY": "int(11)",
+        "AssaultTime": "decimal(18,6)",
+        "UnitFractionMoved": "decimal(18,6)",
+        "UnitFractionAttrited": "decimal(18,6)",
+        "WaveTime": "decimal(18,6)"
+    },
+    "FuelSystem": {
+        "PKEY": "int(11)",
+        "FuelSystemName": "varchar(255)"
+    },
+    "SurfaceToAirCounterMuntShot": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "KillerSide_PKEY": "int(11)",
+        "KillerAirUnit_PKEY": "int(11)",
+        "KillerAircraft_PKEY": "int(11)",
+        "KillerMission_PKEY": "int(11)",
+        "KillerAirMunt_PKEY": "int(11)",
+        "VictimSide_PKEY": "int(11)",
+        "VictimAirDefense_PKEY": "int(11)",
+        "VictimSurfaceAsset_PKEY": "int(11)",
+        "VictimAirDefMunt_PKEY": "int(11)",
+        "InteractionSetId": "int(11)",
+        "InteractionId": "int(11)",
+        "KillerFlightId": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "KillerCmShots": "int(11)",
+        "KillerCmShotSeconds": "decimal(18,6)",
+        "VictimsDefeated": "int(11)"
+    },
+    "SurfaceAssetGridCell": {
+        "PKEY": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)"
+    },
+    "SurfaceToAirEngagement": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "KillerAirDefense_PKEY": "int(11)",
+        "KillerAirDefMunt_PKEY": "int(11)",
+        "KillerSide_PKEY": "int(11)",
+        "KillerSurfaceAsset_PKEY": "int(11)",
+        "IadsState_PKEY": "int(11)",
+        "RemoteEngageType_PKEY": "int(11)",
+        "VictimTarget_PKEY": "int(11)",
+        "VictimAirUnit_PKEY": "int(11)",
+        "VictimAircraft_PKEY": "int(11)",
+        "VictimSide_PKEY": "int(11)",
+        "VictimMission_PKEY": "int(11)",
+        "VictimPlanningType_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "InteractionSetId": "int(11)",
+        "InteractionId": "int(11)",
+        "VictimPackageId": "int(11)",
+        "VictimFlightGroupId": "int(11)",
+        "VictimFlightId": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "SimTime": "decimal(18,6)"
+    },
+    "VictimElement": {
+        "PKEY": "int(11)",
+        "VictimElementName": "varchar(255)"
+    },
+    "ChildSurfaceAssetType": {
+        "PKEY": "int(11)",
+        "ChildSurfaceAssetTypeName": "varchar(255)"
+    },
+    "FactTableDimensionDataDict": {
+        "FactTableDimensions_PKEY": "int(11)",
+        "DataDictId_PKEY": "int(11)"
+    },
+    "FilterObject": {
+        "PKEY": "int(11)",
+        "FilterName": "varchar(255)",
+        "FilterType": "varchar(255)"
+    },
+    "ObvMissionEvent": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "ObvMissionEnum_PKEY": "int(11)",
+        "Tec_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "OffboardVehicle_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "RecordId": "int(11)"
+    },
+    "PlanFlightPathEvent": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "PlanEvent_PKEY": "int(11)",
+        "PlanningAirCommand_PKEY": "int(11)",
+        "PlanAirAssetConfig_PKEY": "int(11)",
+        "ExecAirAssetConfig_PKEY": "int(11)",
+        "PlanDefA2ALoad_PKEY": "int(11)",
+        "ExecDefA2ALoad_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "PackageId": "int(11)",
+        "FlightId": "int(11)",
+        "EventId": "int(11)",
+        "IsHostile": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Altitude": "decimal(18,6)",
+        "Speed": "decimal(18,6)"
+    },
+    "OCAPRegion": {
+        "Source_PKEY": "int(11)",
+        "CAPType_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "PlanningType_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "RegionId": "int(11)",
+        "FlightGroupId": "int(11)",
+        "FlightId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "CenterLatitude": "decimal(18,6)",
+        "CenterLongitude": "decimal(18,6)",
+        "Radius": "decimal(18,6)"
+    },
+    "SeaReplenishment": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Resource_PKEY": "int(11)",
+        "OrigSurfaceAsset_PKEY": "int(11)",
+        "DestSurfaceAsset_PKEY": "int(11)",
+        "AmountRequested": "int(11)",
+        "AmountDelivered": "int(11)",
+        "RequestTime": "decimal(18,6)"
+    },
+    "TerritoryCtrlControlRegionNode": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "RegionId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "CenterLatitude": "decimal(18,6)",
+        "CenterLongitude": "decimal(18,6)",
+        "Radius": "int(11)"
+    },
+    "KillerAirDefMunt": {
+        "PKEY": "int(11)",
+        "KillerAirDefMuntName": "varchar(255)",
+        "KillerMunitionType": "varchar(255)",
+        "KillerAirDefMuntSpeed": "decimal(18,6)",
+        "KillerAirDefMuntMinRange": "decimal(18,6)",
+        "KillerAirDefMuntMaxRange": "decimal(18,6)",
+        "AirDefMuntMaxAltitude": "decimal(18,6)"
+    },
+    "WaewEvent": {
+        "PKEY": "int(11)",
+        "WaewEventName": "varchar(255)",
+        "WaewEventTypeName": "varchar(255)",
+        "DamageRadius": "decimal(18,6)",
+        "IsScripted": "int(11)"
+    },
+    "AirToAirHighResCase": {
+        "PKEY": "int(11)",
+        "AirToAirHighResCaseName": "varchar(255)"
+    },
+    "FlightAirMunitionInteraction": {
+        "Source_PKEY": "int(11)",
+        "AirMunt_PKEY": "int(11)",
+        "FlightGroupId": "int(11)",
+        "FlightId": "int(11)",
+        "ParentFlightId": "int(11)",
+        "InteractionSetId": "int(11)",
+        "CurrNumber": "int(11)"
+    },
+    "MeasureStatus": {
+        "Source_PKEY": "int(11)",
+        "Measure_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "MeasureValue": "decimal(18,6)"
+    },
+    "ReplenishState": {
+        "PKEY": "int(11)",
+        "ReplenishStateName": "varchar(255)"
+    },
+    "Asset": {
+        "PKEY": "int(11)",
+        "AssetName": "varchar(255)",
+        "AssetType": "varchar(255)",
+        "AssetTypeElement": "varchar(255)",
+        "UnitValue": "decimal(18,6)",
+        "FlightValuePerHour": "decimal(18,6)",
+        "IsDirectedEnergy": "int(11)"
+    },
+    "AirCommand": {
+        "PKEY": "int(11)",
+        "Name": "varchar(255)"
+    },
+    "DwManagerExecServer": {
+        "DwManager_PKEY": "int(11)",
+        "Name": "varchar(255)"
+    },
+    "ProcDataDictType": {
+        "PKEY": "int(11)",
+        "Name": "varchar(255)"
+    },
+    "FlightLaunched": {
+        "PKEY": "int(11)",
+        "FlightId": "varchar(255)"
+    },
+    "Pipeline": {
+        "PKEY": "int(11)",
+        "PipelineName": "varchar(255)",
+        "DestinationName": "varchar(255)",
+        "SourceLatitude": "decimal(18,6)",
+        "SourceLongitude": "decimal(18,6)",
+        "Throughput": "decimal(18,6)"
+    },
+    "GridStatus": {
+        "Source_PKEY": "int(11)",
+        "GridType_PKEY": "int(11)",
+        "StartLatitude": "decimal(18,6)",
+        "StartLongitude": "decimal(18,6)",
+        "EndLatitude": "decimal(18,6)",
+        "EndLongitude": "decimal(18,6)"
+    },
+    "GridType": {
+        "PKEY": "int(11)",
+        "Name": "varchar(255)"
+    },
+    "DwManagerType": {
+        "PKEY": "int(11)",
+        "ActionName": "varchar(255)"
+    },
+    "SsmBaseOrderAssignment": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "SsmBaseOrder_PKEY": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "GeneratedOrder": "int(11)",
+        "OrderPending": "int(11)"
+    },
+    "OnloadSurfaceAsset": {
+        "PKEY": "int(11)",
+        "OnloadSurfaceAssetName": "varchar(255)",
+        "OnloadSurfaceAssetType": "varchar(255)",
+        "OnloadSurfaceTargetType": "varchar(255)"
+    },
+    "MetaPackageAirCommand": {
+        "PKEY": "int(11)",
+        "MetaPackageAirCommandName": "varchar(255)"
+    },
+    "DoeSubstitution": {
+        "PKEY": "int(11)",
+        "SubstitutionName": "varchar(255)",
+        "SubstitutionValue": "varchar(255)"
+    },
+    "LaunchPad": {
+        "PKEY": "int(11)",
+        "LaunchPadTypeName": "varchar(255)"
+    },
+    "Launcher": {
+        "PKEY": "int(11)",
+        "LauncherTypeName": "varchar(255)"
+    },
+    "MaritimePatrolRegion": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "RegionId": "int(11)",
+        "AreaName": "varchar(255)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Seq": "int(11)"
+    },
+    "FlightPath": {
+        "Source_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "Icon_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "FlightPathState_PKEY": "int(11)",
+        "PackageMission_PKEY": "int(11)",
+        "PackageStatus_PKEY": "int(11)",
+        "FlightOutcome_PKEY": "int(11)",
+        "MetaPackage_PKEY": "int(11)",
+        "PlanningType_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "PackageId": "int(11)",
+        "FlightGroupId": "int(11)",
+        "FlightId": "int(11)",
+        "EventId": "int(11)",
+        "OrigLatitude": "decimal(18,6)",
+        "OrigLongitude": "decimal(18,6)",
+        "DestLatitude": "decimal(18,6)",
+        "DestLongitude": "decimal(18,6)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "Heading": "decimal(18,6)",
+        "Speed": "decimal(18,6)",
+        "Altitude": "decimal(18,6)",
+        "IsRequired": "int(11)",
+        "IsDependent": "int(11)",
+        "IsMainMember": "int(11)",
+        "OrigNumAc": "int(11)",
+        "CurrNumAc": "int(11)"
+    },
+    "AircraftUserDefined": {
+        "Aircraft_PKEY": "int(11)",
+        "AircraftClass": "char(50)"
+    },
+    "HomePort": {
+        "PKEY": "int(11)",
+        "HomePortName": "varchar(255)"
+    },
+    "AsatElementStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "AsatElement_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaNumber": "int(11)"
+    },
+    "NavalUnitOrder": {
+        "PKEY": "int(11)",
+        "NavalUnitOrderName": "varchar(255)"
+    },
+    "SurfaceElementSummary": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SurfaceElement_PKEY": "int(11)",
+        "KillerSurfaceAsset_PKEY": "int(11)",
+        "KillerAirUnit_PKEY": "int(11)",
+        "KillerAircraft_PKEY": "int(11)",
+        "KillerSubMissionAirAsset_PKEY": "int(11)",
+        "SpecialEffectCause_PKEY": "int(11)",
+        "TotalArrivals": "decimal(18,6)",
+        "TheaterArrivals": "decimal(18,6)",
+        "RepairedArrivals": "decimal(18,6)",
+        "ChemBioRecoveryArrivals": "decimal(18,6)",
+        "ReplacementArrivals": "decimal(18,6)",
+        "OtherArrivals": "decimal(18,6)",
+        "TotalLosses": "decimal(18,6)",
+        "RepairableLosses": "decimal(18,6)",
+        "A2GRepairableLosses": "decimal(18,6)",
+        "G2GRepairableLosses": "decimal(18,6)",
+        "SpecEffRepairableLosses": "decimal(18,6)",
+        "OtherRepairableLosses": "decimal(18,6)",
+        "NonRepairableLosses": "decimal(18,6)",
+        "A2GNonRepairableLosses": "decimal(18,6)",
+        "G2GNonRepairableLosses": "decimal(18,6)",
+        "SpecEffNonRepairableLosses": "decimal(18,6)",
+        "OtherNonRepairableLosses": "decimal(18,6)",
+        "IncapacitatedLosses": "decimal(18,6)",
+        "A2GIncapacitatedLosses": "decimal(18,6)",
+        "G2GIncapacitatedLosses": "decimal(18,6)",
+        "SpecEffIncapacitatedLosses": "decimal(18,6)",
+        "OtherIncapacitatedLosses": "decimal(18,6)",
+        "TerritoryOverrunLosses": "decimal(18,6)",
+        "InsertionLosses": "decimal(18,6)",
+        "OtherLosses": "decimal(18,6)",
+        "OnHandAtDayStart": "decimal(18,6)"
+    },
+    "FlightPathState": {
+        "PKEY": "int(11)",
+        "FlightPathStateName": "varchar(255)"
+    },
+    "Assault": {
+        "PKEY": "int(11)",
+        "AssaultId": "varchar(255)",
+        "WaveNum": "varchar(255)"
+    },
+    "LandingBoatStatus": {
+        "Source_PKEY": "int(11)",
+        "LandingBoat_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaIdle": "int(11)",
+        "DeltaActive": "int(11)",
+        "DeltaDead": "int(11)",
+        "DeltaUnavailable": "int(11)"
+    },
+    "AoiGridCell": {
+        "Source_PKEY": "int(11)",
+        "AreaOfInterest_PKEY": "int(11)",
+        "IsrGridCell_PKEY": "int(11)",
+        "FractionCovered": "decimal(18,6)"
+    },
+    "DoeExperimentData": {
+        "Source_PKEY": "int(11)",
+        "DoeExcursion_PKEY": "int(11)",
+        "DoeFactor_PKEY": "int(11)",
+        "DoeSetting_PKEY": "int(11)",
+        "DoeSubstitution_PKEY": "int(11)"
+    },
+    "DestSurfaceAsset": {
+        "PKEY": "int(11)",
+        "DestSurfaceAssetName": "varchar(255)",
+        "DestSurfaceAssetType": "varchar(255)",
+        "DestSurfaceTargetType": "varchar(255)"
+    },
+    "AirToAirFuelConsumed": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "AirAsset_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "InteractionSetId": "int(11)",
+        "FlightId": "int(11)",
+        "FuelConsumed": "decimal(18,6)"
+    },
+    "FactTableDataDict": {
+        "FactTable_PKEY": "int(11)",
+        "DataDictId_PKEY": "int(11)"
+    },
+    "VictimMission": {
+        "PKEY": "int(11)",
+        "VictimMissionName": "varchar(255)"
+    },
+    "DwManagerTableSize": {
+        "DwManager_PKEY": "int(11)",
+        "DwManagerTable_PKEY": "int(11)",
+        "DwQueryEstimateType_PKEY": "int(11)",
+        "ClockTime": "int(11)",
+        "CreateSeq": "int(11)",
+        "DeleteSeq": "int(11)",
+        "MemoryTable": "int(11)",
+        "EstimatedTableSizeMb": "decimal(18,6)",
+        "ActualTableSizeMb": "decimal(18,6)",
+        "RamSizeMb": "decimal(18,6)",
+        "NumRows": "int(11)"
+    },
+    "GroundUnitState": {
+        "PKEY": "int(11)",
+        "GroundUnitStateName": "varchar(255)"
+    },
+    "UserName": {
+        "Name": "varchar(255)"
+    },
+    "ActivationEventStatus": {
+        "Source_PKEY": "int(11)",
+        "Activation_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SurfAssetActivationState_PKEY": "int(11)",
+        "TaskActivationState_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)"
+    },
+    "DataWarehouseChecksum": {
+        "Size": "decimal(18,6)",
+        "WarehouseName": "varchar(255)"
+    },
+    "DataWarehouseType": {
+        "DatabaseTypePreference": "varchar(255)"
+    },
+    "OperSurfaceAsset": {
+        "PKEY": "int(11)",
+        "OperSurfaceAssetName": "varchar(255)",
+        "OperSurfaceAssetType": "varchar(255)",
+        "OperSurfaceTargetType": "varchar(255)"
+    },
+    "ConsumerDetail": {
+        "PKEY": "int(11)",
+        "ConsumerDetailName": "varchar(255)"
+    },
+    "FlightRegion": {
+        "Source_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "RegionId": "int(11)",
+        "FlightGroupId": "int(11)",
+        "FlightId": "int(11)",
+        "EventId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Seq": "int(11)"
+    },
+    "TbmDetectionSubscribers": {
+        "Source_PKEY": "int(11)",
+        "TbmDetectionSystem_PKEY": "int(11)",
+        "TbmWarningSystem_PKEY": "int(11)"
+    },
+    "Mission": {
+        "PKEY": "int(11)",
+        "MissionName": "varchar(255)",
+        "AutoPlanIndex": "int(11)"
+    },
+    "DoeSetting": {
+        "PKEY": "int(11)",
+        "SettingName": "varchar(255)"
+    },
+    "GroundCasualtyDetails": {
+        "Source_PKEY": "int(11)",
+        "VictimCategory_PKEY": "int(11)",
+        "VictimSide_PKEY": "int(11)",
+        "VictimName_PKEY": "int(11)",
+        "VictimType_PKEY": "int(11)",
+        "KillerType_PKEY": "int(11)",
+        "KillerSide_PKEY": "int(11)",
+        "KillerOwner_PKEY": "int(11)",
+        "KillerShooter_PKEY": "int(11)",
+        "KillerName_PKEY": "int(11)",
+        "KillerMunition_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "NumberKills": "decimal(18,6)",
+        "NumberHits": "int(11)",
+        "QueryId": "int(11)"
+    },
+    "MissionUserDefined": {
+        "Mission_PKEY": "int(11)",
+        "MetaMission": "char(50)"
+    },
+    "FlightOrbit": {
+        "Source_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "PlanningType_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "FlightGroupId": "int(11)",
+        "FlightId": "int(11)",
+        "EventId": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "Seq": "int(11)"
+    },
+    "IsrPlatform": {
+        "PKEY": "int(11)",
+        "IsrPlatformName": "varchar(255)",
+        "IsrPlatformType": "varchar(255)",
+        "IsrPlatformCategory": "varchar(255)"
+    },
+    "TerrainRegion": {
+        "Source_PKEY": "int(11)",
+        "Terrain_PKEY": "int(11)",
+        "RegionId": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Seq": "int(11)"
+    },
+    "LandingLosses": {
+        "Source_PKEY": "int(11)",
+        "VictimAirUnit_PKEY": "int(11)",
+        "VictimAircraft_PKEY": "int(11)",
+        "VictimSide_PKEY": "int(11)",
+        "VictimMission_PKEY": "int(11)",
+        "SpecialEffectCause_PKEY": "int(11)",
+        "PlanningType_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "InteractionSetId": "int(11)",
+        "InteractionId": "int(11)",
+        "VictimPackageId": "int(11)",
+        "VictimFlightId": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "SimTime": "decimal(18,6)",
+        "NumberAcLeft": "int(11)",
+        "NumberAcLost": "int(11)"
+    },
+    "Resource": {
+        "PKEY": "int(11)",
+        "ResourceName": "varchar(255)",
+        "ResourceSize": "varchar(255)",
+        "ResourceWeight": "decimal(18,6)"
+    },
+    "DoeExcursion": {
+        "PKEY": "int(11)",
+        "ExcursionName": "varchar(255)",
+        "ExperimentName": "varchar(255)"
+    },
+    "ATCALWeapon": {
+        "PKEY": "int(11)",
+        "ATCALWeaponName": "varchar(255)",
+        "WeaponResourceName": "varchar(255)",
+        "IsIndirectFireWpn": "int(11)"
+    },
+    "Shipwreck": {
+        "Source_PKEY": "int(11)",
+        "ChildSurfaceAsset_PKEY": "int(11)",
+        "NavalAssetType_PKEY": "int(11)",
+        "ParentSurfaceAsset_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "ProsecutionEvent": "int(11)",
+        "InteractionSetId": "int(11)",
+        "InteractionId": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)"
+    },
+    "AirC3State": {
+        "PKEY": "int(11)",
+        "AirC3StateName": "varchar(255)"
+    },
+    "DataDictId": {
+        "PKEY": "int(11)"
+    },
+    "UnloadCargo": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Resource_PKEY": "int(11)",
+        "OrigSurfaceAsset_PKEY": "int(11)",
+        "DestSurfaceAsset_PKEY": "int(11)",
+        "AmountRequested": "int(11)",
+        "AmountDelivered": "int(11)",
+        "RequestTime": "decimal(18,6)"
+    },
+    "GeneralMineClearingEvent": {
+        "Source_PKEY": "int(11)",
+        "MineClearingArea_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "Subject": "varchar(255)",
+        "Verb": "varchar(255)",
+        "Object": "varchar(255)"
+    },
+    "Supply": {
+        "Resource_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SysResourceMgr_PKEY": "int(11)",
+        "SupplyType_PKEY": "int(11)",
+        "SupplyTrain_PKEY": "int(11)",
+        "TotalArrivals": "decimal(18,6)",
+        "ArriveInTheater": "decimal(18,6)",
+        "Resupply": "decimal(18,6)",
+        "Repair": "decimal(18,6)",
+        "Reclaim": "decimal(18,6)",
+        "UnloadAirAsset": "decimal(18,6)",
+        "UnloadAirliftCargo": "decimal(18,6)",
+        "MoveCargoToOnload": "decimal(18,6)",
+        "StrandAirliftCargo": "decimal(18,6)",
+        "ReplenishUnit": "decimal(18,6)",
+        "LoadCargo": "decimal(18,6)",
+        "UnloadNavalCargo": "decimal(18,6)",
+        "ReplenishSeaUnit": "decimal(18,6)",
+        "TransferCargoIn": "decimal(18,6)",
+        "OtherArrival": "decimal(18,6)",
+        "TotalDepartures": "decimal(18,6)",
+        "Killed": "decimal(18,6)",
+        "LoadAirAsset": "decimal(18,6)",
+        "LoadAirliftCargo": "decimal(18,6)",
+        "RemoveCargoToOnload": "decimal(18,6)",
+        "LoadSplyTrain": "decimal(18,6)",
+        "Consumed": "decimal(18,6)",
+        "Overrun": "decimal(18,6)",
+        "LeftTheater": "decimal(18,6)",
+        "InsertionLosses": "decimal(18,6)",
+        "LoadToReplenishUnit": "decimal(18,6)",
+        "LoadNavalCargo": "decimal(18,6)",
+        "UnloadCargo": "decimal(18,6)",
+        "LoadToReplenishSeaUnit": "decimal(18,6)",
+        "TransferCargoOut": "decimal(18,6)",
+        "OtherDeparture": "decimal(18,6)",
+        "OnHandAtDayStart": "decimal(18,6)",
+        "OnAlert": "decimal(18,6)",
+        "OffAlert": "decimal(18,6)",
+        "OnAlertAtDayStart": "decimal(18,6)"
+    },
+    "KillerMission": {
+        "PKEY": "int(11)",
+        "KillerMissionName": "varchar(255)"
+    },
+    "UserDefinedDimensionField": {
+        "PKEY": "int(11)",
+        "DimensionField_PKEY": "int(11)",
+        "DimensionField_PKEY_Source": "int(11)",
+        "DefaultValue": "varchar(255)"
+    },
+    "IsrDownloadObservations": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Tec_PKEY": "int(11)",
+        "IsrSensor_PKEY": "int(11)",
+        "IsrSensorMode_PKEY": "int(11)",
+        "IsrResolution_PKEY": "int(11)",
+        "DayCycle_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "TypeIntelTarget_PKEY": "int(11)",
+        "IsrPlatform_PKEY": "int(11)",
+        "ObservationValidity_PKEY": "int(11)",
+        "DownloadId": "int(11)",
+        "DownloadTime": "decimal(18,6)",
+        "NumDownloaded": "int(11)"
+    },
+    "AirDefense": {
+        "PKEY": "int(11)",
+        "AirDefenseName": "varchar(255)",
+        "AirDefenseRefireTime": "decimal(18,6)",
+        "TrkRadarCapable": "int(11)",
+        "AcqRadarCapable": "int(11)",
+        "EwRadarCapable": "int(11)",
+        "IsDecoy": "int(11)"
+    },
+    "FlightPathEvent": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Icon_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "FlightPathState_PKEY": "int(11)",
+        "PlanningAirCommand_PKEY": "int(11)",
+        "PlanAirAssetConfig_PKEY": "int(11)",
+        "ExecAirAssetConfig_PKEY": "int(11)",
+        "PlanDefA2ALoad_PKEY": "int(11)",
+        "ExecDefA2ALoad_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "PackageId": "int(11)",
+        "FlightGroupId": "int(11)",
+        "FlightId": "int(11)",
+        "EventId": "int(11)",
+        "IsHostile": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "SimTime": "decimal(18,6)",
+        "Heading": "decimal(18,6)",
+        "Speed": "decimal(18,6)",
+        "Altitude": "decimal(18,6)",
+        "OrigNumAc": "int(11)",
+        "CurrNumAc": "int(11)"
+    },
+    "AsatElement": {
+        "PKEY": "int(11)",
+        "AsatElementName": "varchar(255)"
+    },
+    "LoadCargo": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Resource_PKEY": "int(11)",
+        "OrigSurfaceAsset_PKEY": "int(11)",
+        "DestSurfaceAsset_PKEY": "int(11)",
+        "AmountRequested": "int(11)",
+        "AmountDelivered": "int(11)",
+        "RequestTime": "decimal(18,6)"
+    },
+    "Maintenance": {
+        "PKEY": "int(11)",
+        "MaintenanceTaskName": "varchar(255)",
+        "RequirementName": "varchar(255)"
+    },
+    "SurfaceAssetLocation": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "RequestSysResourceMgr_PKEY": "int(11)",
+        "SupportSysResourceMgr_PKEY": "int(11)",
+        "Tec_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Icon_PKEY": "int(11)",
+        "FilterObject_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "LocationId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "StartLatitude": "decimal(18,6)",
+        "StartLongitude": "decimal(18,6)",
+        "EndLatitude": "decimal(18,6)",
+        "EndLongitude": "decimal(18,6)",
+        "BlueTerrControlStatus": "varchar(255)",
+        "RedTerrControlStatus": "varchar(255)",
+        "TerrControlState": "varchar(255)",
+        "IsDeactivated": "int(11)"
+    },
+    "MaritimePatrolBarrierArc": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "MaritimePatrolBarrier_PKEY": "int(11)",
+        "MaritimeNetworkNode_PKEY": "int(11)",
+        "MaritimePatrolBarrierArcNum": "int(11)",
+        "LatitudeStart": "decimal(18,6)",
+        "LongitudeStart": "decimal(18,6)",
+        "LatitudeEnd": "decimal(18,6)",
+        "LongitudeEnd": "decimal(18,6)"
+    },
+    "AttackingFlight": {
+        "PKEY": "int(11)",
+        "FlightId": "varchar(255)"
+    },
+    "SurfAssetActivationState": {
+        "PKEY": "int(11)",
+        "ActivationStateName": "varchar(255)"
+    },
+    "AsatSiteStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "AsatSystem_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaNumber": "int(11)"
+    },
+    "NavalMineLayingEvent": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "NavalMine_PKEY": "int(11)",
+        "NavalMineGroup_PKEY": "int(11)",
+        "NavalMinefield_PKEY": "int(11)",
+        "NavalMinePlatform_PKEY": "int(11)",
+        "LayingEvent": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaUndetected": "int(11)"
+    },
+    "NavalMineClearingArea": {
+        "PKEY": "int(11)",
+        "NavalMineClearingAreaName": "varchar(255)",
+        "SideName": "varchar(255)",
+        "Area": "decimal(18,6)",
+        "TypeNavalMineClearingAreaName": "varchar(255)"
+    },
+    "KillerSurfaceAsset": {
+        "PKEY": "int(11)",
+        "KillerSurfaceAssetName": "varchar(255)",
+        "KillerSurfaceAssetType": "varchar(255)",
+        "KillerSurfaceTargetType": "varchar(255)"
+    },
+    "TerritoryCtrlControlRegionArc": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "RegionId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Seq": "int(11)"
+    },
+    "IsrJamFailure": {
+        "PKEY": "int(11)",
+        "IsrJamSystemName": "varchar(255)",
+        "SurfaceAssetName": "varchar(255)",
+        "JamRange": "decimal(18,6)"
+    },
+    "SsmLaunchItinerary": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "FlightLaunched_PKEY": "int(11)",
+        "AttackingFlight_PKEY": "int(11)",
+        "EventId": "int(11)",
+        "SimTime": "decimal(18,6)"
+    },
+    "TbmDetection": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "TbmDetectionSystem_PKEY": "int(11)",
+        "AirAsset_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)"
+    },
+    "AirDefenseElement": {
+        "PKEY": "int(11)",
+        "AirDefenseElementName": "varchar(255)",
+        "TrkRadarCapable": "int(11)",
+        "AcqRadarCapable": "int(11)",
+        "EwRadarCapable": "int(11)"
+    },
+    "FlightCargo": {
+        "Source_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "Resource_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "PackageId": "int(11)",
+        "FlightId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "CurrNumber": "decimal(18,6)"
+    },
+    "NavalUnitTec": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Tec_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)"
+    },
+    "GroundCombatNodeControl": {
+        "Source_PKEY": "int(11)",
+        "GroundCombatNode_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "ControlStartTime": "decimal(18,6)",
+        "ControlEndTime": "decimal(18,6)"
+    },
+    "AirDefenseElementStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "AirDefenseElement_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaNumber": "int(11)"
+    },
+    "MaritimeNetworkArcSegment": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "MaritimeNetworkArc_PKEY": "int(11)",
+        "SegmentSeqNum": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)"
+    },
+    "AreaOfInterest": {
+        "PKEY": "int(11)",
+        "AoiName": "varchar(255)"
+    },
+    "RequestSysResourceMgr": {
+        "PKEY": "int(11)",
+        "RequestSysResourceMgrName": "varchar(255)"
+    },
+    "MaritimeAttackerOwner": {
+        "PKEY": "int(11)",
+        "AttackerOwnerName": "varchar(255)"
+    },
+    "ChemBioAgent": {
+        "PKEY": "int(11)",
+        "ChemBioAgentName": "varchar(255)"
+    },
+    "StormPosture": {
+        "PKEY": "int(11)",
+        "StormPostureName": "varchar(255)"
+    },
+    "SurfaceTargetElementStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "SurfaceTargetElement_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaNumber": "decimal(18,6)"
+    },
+    "FlightAirOrbitTimes": {
+        "Source_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "FlightId": "int(11)",
+        "AirOrbitName": "varchar(255)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "PlannedOrbitTime": "decimal(18,6)",
+        "ActualOrbitTime": "decimal(18,6)"
+    },
+    "PlanExecTarget": {
+        "PKEY": "int(11)",
+        "PlanExecTargetName": "varchar(255)"
+    },
+    "IADSSector": {
+        "PKEY": "int(11)",
+        "IADSSectorName": "varchar(255)",
+        "RegionName": "varchar(255)"
+    },
+    "UserDefinedDimensionTable": {
+        "DimensionTable_PKEY": "int(11)",
+        "DimensionTable_PKEY_Source": "int(11)"
+    },
+    "UserDefinedDimensionMappings": {
+        "UserDefinedDimensionValue_PKEY": "int(11)",
+        "FieldValue": "varchar(255)"
+    },
+    "MaritimeAttacker": {
+        "PKEY": "int(11)",
+        "AttackerType": "varchar(255)",
+        "AttackerName": "varchar(255)"
+    },
+    "IsrGridCell": {
+        "PKEY": "int(11)",
+        "GridRow": "int(11)",
+        "GridColumn": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)"
+    },
+    "NavalFormationStation": {
+        "PKEY": "int(11)",
+        "StationName": "varchar(255)"
+    },
+    "EpochDate": {
+        "Source_PKEY": "int(11)",
+        "EpochYear": "int(11)",
+        "EpochDay": "decimal(18,6)",
+        "EpochJulianDate": "decimal(18,6)"
+    },
+    "RequestedDay": {
+        "PKEY": "int(11)",
+        "RequestedDay": "int(11)"
+    },
+    "DwManagerColumnStoreTable": {
+        "DwManagerTable_PKEY": "int(11)"
+    },
+    "InteractionType": {
+        "PKEY": "int(11)",
+        "InteractionTypeName": "varchar(255)"
+    },
+    "ExecAirAssetConfig": {
+        "PKEY": "int(11)",
+        "ExecConfigurationName": "varchar(255)",
+        "ExecSignatureName": "varchar(255)",
+        "ExecFuelConfigurationName": "varchar(255)"
+    },
+    "Activation": {
+        "PKEY": "int(11)",
+        "SurfaceAssetRequirementName": "varchar(255)",
+        "TaskRequirementName": "varchar(255)"
+    },
+    "GroundUnitType": {
+        "PKEY": "int(11)",
+        "GroundUnitTypeName": "varchar(255)"
+    },
+    "DwManagerSource": {
+        "DwManager_PKEY": "int(11)",
+        "Source_PKEY": "int(11)"
+    },
+    "DataDictTooltipLookup": {
+        "TableName": "varchar(255)",
+        "TableType": "varchar(255)",
+        "FieldName": "varchar(255)",
+        "DataDictId_PKEY": "int(11)"
+    },
+    "AirToAirShot": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Phase_PKEY": "int(11)",
+        "AirC3State_PKEY": "int(11)",
+        "CloudCoverBand_PKEY": "int(11)",
+        "KillerAirUnit_PKEY": "int(11)",
+        "KillerAircraft_PKEY": "int(11)",
+        "KillerSubMissionAirAsset_PKEY": "int(11)",
+        "KillerAirMunt_PKEY": "int(11)",
+        "KillerSide_PKEY": "int(11)",
+        "KillerMission_PKEY": "int(11)",
+        "VictimAirUnit_PKEY": "int(11)",
+        "VictimAircraft_PKEY": "int(11)",
+        "VictimSide_PKEY": "int(11)",
+        "VictimMission_PKEY": "int(11)",
+        "InteractionSetId": "int(11)",
+        "InteractionId": "int(11)",
+        "KillerFlightId": "int(11)",
+        "VictimFlightId": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "KillerShots": "int(11)",
+        "ShotsCountered": "int(11)",
+        "KillerShotSeconds": "decimal(18,6)",
+        "VictimsKilled": "int(11)"
+    },
+    "VictimAirDefMunt": {
+        "PKEY": "int(11)",
+        "VictimAirDefMuntName": "varchar(255)",
+        "VictimAirDefMuntSpeed": "decimal(18,6)",
+        "VictimAirDefMuntMinRange": "decimal(18,6)",
+        "VictimAirDefMuntMaxRange": "decimal(18,6)",
+        "AirDefMuntMaxAltitude": "decimal(18,6)"
+    },
+    "ToSide": {
+        "PKEY": "int(11)",
+        "ToSideName": "varchar(255)",
+        "ToCombatantName": "varchar(255)",
+        "ToBlueOverFlight": "int(11)",
+        "ToRedOverFlight": "int(11)",
+        "ToBlueSupplyMovement": "int(11)",
+        "ToRedSupplyMovement": "int(11)",
+        "ToBlueForceMovement": "int(11)",
+        "ToRedForceMovement": "int(11)"
+    },
+    "PlanAirAssetConfig": {
+        "PKEY": "int(11)",
+        "PlanConfigurationName": "varchar(255)",
+        "PlanSignatureName": "varchar(255)",
+        "PlanFuelConfigurationName": "varchar(255)"
+    },
+    "AirliftFlight": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "PlanningAirCommand_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "SysResourceMgr_PKEY": "int(11)",
+        "TypeTalMission_PKEY": "int(11)",
+        "PackageId": "int(11)",
+        "FlightId": "int(11)"
+    },
+    "WaewPlumeRegion": {
+        "Source_PKEY": "int(11)",
+        "WaewEvent_PKEY": "int(11)",
+        "RadiationLevel_PKEY": "int(11)",
+        "WaewWindSpeed_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "RegionId": "int(11)",
+        "Seq": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "WindDirection": "int(11)"
+    },
+    "NavalMineInventory": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "MineType": "varchar(255)",
+        "Event": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "MineDelta": "int(11)"
+    },
+    "NavalMinePlatform": {
+        "PKEY": "int(11)",
+        "NavalMinePlatformName": "varchar(255)"
+    },
+    "PipelineNode": {
+        "Source_PKEY": "int(11)",
+        "Pipeline_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)"
+    },
+    "FlightItinerary": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "OperSurfaceAsset_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "EventType_PKEY": "int(11)",
+        "PlanningAirCommand_PKEY": "int(11)",
+        "SpecialEffectCause_PKEY": "int(11)",
+        "PackageMission_PKEY": "int(11)",
+        "PackageStatus_PKEY": "int(11)",
+        "FlightOutcome_PKEY": "int(11)",
+        "MetaPackage_PKEY": "int(11)",
+        "PlanningType_PKEY": "int(11)",
+        "PackageId": "int(11)",
+        "FlightId": "int(11)",
+        "IsRequired": "int(11)",
+        "IsDependent": "int(11)",
+        "IsMainMember": "int(11)",
+        "EventId": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "CurrentNumber": "int(11)"
+    },
+    "ObvMissionEnum": {
+        "PKEY": "int(11)",
+        "ObvMissionEnumName": "varchar(255)"
+    },
+    "SupplyTrain": {
+        "PKEY": "int(11)",
+        "SupplyTrainName": "varchar(255)"
+    },
+    "TransMode": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SysResourceMgr_PKEY": "int(11)",
+        "TypeTransMode_PKEY": "int(11)",
+        "PlanningTime": "decimal(18,6)",
+        "NumberAvailableStartPlanCycle": "int(11)",
+        "NumberInUseStartPlanCycle": "int(11)",
+        "PctUtilization": "decimal(18,6)"
+    },
+    "Battlespace": {
+        "Source_PKEY": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Rotation": "decimal(18,6)"
+    },
+    "VictimAirUnit": {
+        "PKEY": "int(11)",
+        "VictimAirUnitName": "varchar(255)",
+        "VictimAirCommandName": "varchar(255)",
+        "VictimOrigQty": "int(11)"
+    },
+    "NavalMine": {
+        "PKEY": "int(11)",
+        "NavalMineName": "varchar(255)"
+    },
+    "DirectedEnergyWeaponLevel": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "AirMunt_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "FlightId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "EnergyLevel": "int(11)"
+    },
+    "MaritimeProsecutionAdj": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "MaritimeAttacker_PKEY": "int(11)",
+        "MaritimeAttackerOwner_PKEY": "int(11)",
+        "NavalAssetType_PKEY": "int(11)",
+        "AttackerSurfaceAsset_PKEY": "int(11)",
+        "KillerSide_PKEY": "int(11)",
+        "TargetSurfaceAsset_PKEY": "int(11)",
+        "VictimSide_PKEY": "int(11)",
+        "TypeNavalWeapon_PKEY": "int(11)",
+        "NavalTarget_PKEY": "int(11)",
+        "ProsecutionEvent": "int(11)",
+        "AttackerId": "int(11)",
+        "IsAirMission": "int(11)",
+        "InitialRange": "decimal(18,6)",
+        "StartTime": "decimal(18,6)",
+        "AdjTime": "decimal(18,6)",
+        "SalvoSize": "int(11)",
+        "Hits": "int(11)",
+        "Killed": "int(11)"
+    },
+    "NavigationPrecisionState": {
+        "PKEY": "int(11)",
+        "NavigationPrecisionStateName": "varchar(255)"
+    },
+    "KillerMissionUserDefined": {
+        "KillerMission_PKEY": "int(11)",
+        "MetaMission": "char(50)"
+    },
+    "AssaultCraft": {
+        "PKEY": "int(11)",
+        "AssaultCraftName": "varchar(255)"
+    },
+    "NavalUnitFormation": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "NavalFormation_PKEY": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)"
+    },
+    "DirectEffectStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "DirectEffect_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaNumber": "decimal(18,6)"
+    },
+    "ParentAircraft": {
+        "PKEY": "int(11)",
+        "ParentAircraftName": "varchar(255)",
+        "ParentMinLandingRunwayLength": "int(11)",
+        "ParentMinMissionRunwayLength": "int(11)",
+        "ParentMinDispersalRunwayLength": "int(11)",
+        "ParentCASOrbitType": "varchar(255)"
+    },
+    "Side": {
+        "PKEY": "int(11)",
+        "SideName": "varchar(255)",
+        "CombatantName": "varchar(255)",
+        "BlueOverFlight": "int(11)",
+        "RedOverFlight": "int(11)",
+        "BlueSupplyMovement": "int(11)",
+        "RedSupplyMovement": "int(11)",
+        "BlueForceMovement": "int(11)",
+        "RedForceMovement": "int(11)"
+    },
+    "PhaseMeasureStatus": {
+        "Source_PKEY": "int(11)",
+        "Measure_PKEY": "int(11)",
+        "PhaseMeasure_PKEY": "int(11)"
+    },
+    "GroundToGroundShot": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "VictimEquipment_PKEY": "int(11)",
+        "KillerSurfaceAsset_PKEY": "int(11)",
+        "KillerSide_PKEY": "int(11)",
+        "KillerEquipment_PKEY": "int(11)",
+        "ATCALWeapon_PKEY": "int(11)",
+        "InteractionSetId": "int(11)",
+        "BattleId": "int(11)",
+        "BattleCycleId": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "TotalShots": "decimal(18,6)",
+        "TotalLosses": "decimal(18,6)",
+        "RepairableLosses": "decimal(18,6)",
+        "NonRepairableLosses": "decimal(18,6)"
+    },
+    "IsrTargetStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SupplyTrain_PKEY": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "NumberOfTargets": "int(11)",
+        "NumberOfTimesTargetDiscovered": "int(11)",
+        "NumberOfTimesTargetLost": "int(11)",
+        "DiscoveredTimeInDays": "decimal(18,6)",
+        "LostTimeInDays": "decimal(18,6)"
+    },
+    "ChemBioPlumeStatus": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "SuperiorCommand_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "ChemBioPackage_PKEY": "int(11)",
+        "ChemBioAgent_PKEY": "int(11)",
+        "FilterObject_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "InteractionSetId": "int(11)",
+        "InteractionId": "int(11)",
+        "ChemBioPlumeRadius": "decimal(18,6)",
+        "PlumeStartTime": "decimal(18,6)",
+        "PlumeEndTime": "decimal(18,6)",
+        "PlumeLatitude": "decimal(18,6)",
+        "PlumeLongitude": "decimal(18,6)"
+    },
+    "SurfaceElement": {
+        "PKEY": "int(11)",
+        "ComponentName": "varchar(255)",
+        "ElementName": "varchar(255)"
+    },
+    "AoiGridCellStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "IsrGridCell_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "AreaOfInterest_PKEY": "int(11)",
+        "AreaOfInterestType_PKEY": "int(11)",
+        "DailyCellObs": "int(11)"
+    },
+    "Aircraft": {
+        "PKEY": "int(11)",
+        "AircraftName": "varchar(255)",
+        "MinLandingRunwayLength": "int(11)",
+        "MinMissionRunwayLength": "int(11)",
+        "MinDispersalRunwayLength": "int(11)",
+        "CASOrbitType": "varchar(255)"
+    },
+    "TaskActivationState": {
+        "PKEY": "int(11)",
+        "ActivationStateName": "varchar(255)"
+    },
+    "GroundEngagementStatus": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "BattleId": "int(11)",
+        "BattleCycleId": "int(11)",
+        "EngagementId": "int(11)",
+        "Latitude1": "decimal(18,6)",
+        "Longitude1": "decimal(18,6)",
+        "Latitude2": "decimal(18,6)",
+        "Longitude2": "decimal(18,6)",
+        "Seq": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)"
+    },
+    "DamageAssessment": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "DamageAssessmentState_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "StartTime": "decimal(18,6)"
+    },
+    "IsrTargetRequirementChronology": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "IsrPlatform_PKEY": "int(11)",
+        "IsrSensor_PKEY": "int(11)",
+        "TypeIntelTarget_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "EventId": "int(11)",
+        "RequirementEffectType": "varchar(255)",
+        "ObsEffectTime": "decimal(18,6)",
+        "RequirementTime": "decimal(18,6)"
+    },
+    "DeliveryStatus": {
+        "PKEY": "int(11)",
+        "DeliveryStatusName": "varchar(255)"
+    },
+    "PackageFlight": {
+        "PKEY": "int(11)",
+        "FlightId": "varchar(255)"
+    },
+    "PipelineTransfer": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Pipeline_PKEY": "int(11)",
+        "OrigSurfaceAsset_PKEY": "int(11)",
+        "DestSurfaceAsset_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Resource_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "Amount": "int(11)",
+        "AmountKg": "decimal(18,6)"
+    },
+    "ObvMission": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "ObvMissionEnum_PKEY": "int(11)",
+        "Tec_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "OffboardVehicle_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "MissionStartTime": "decimal(18,6)",
+        "MissionPlannedEndTime": "decimal(18,6)",
+        "MissionRealEndTime": "decimal(18,6)",
+        "RecordId": "int(11)"
+    },
+    "NavalUnitOrderAssignment": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "NavalUnitOrder_PKEY": "int(11)",
+        "NavalUnitDest_PKEY": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "GeneratedOrder": "int(11)",
+        "OrderPending": "int(11)"
+    },
+    "MaritimeNetworkNodeControl": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "MaritimeNetworkNode_PKEY": "int(11)"
+    },
+    "PipelineStatus": {
+        "Source_PKEY": "int(11)",
+        "Pipeline_PKEY": "int(11)",
+        "TypePipeline_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "PipelineState_PKEY": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "StartLatitude": "decimal(18,6)",
+        "StartLongitude": "decimal(18,6)",
+        "EndLatitude": "decimal(18,6)",
+        "EndLongitude": "decimal(18,6)",
+        "Seq": "int(11)"
+    },
+    "GroundToGroundKillEquipment": {
+        "Source_PKEY": "int(11)",
+        "Equipment_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "RecType": "varchar(255)"
+    },
+    "VictimSide": {
+        "PKEY": "int(11)",
+        "VictimSideName": "varchar(255)",
+        "VictimCombatantName": "varchar(255)",
+        "VictimBlueOverFlight": "int(11)",
+        "VictimRedOverFlight": "int(11)",
+        "VictimBlueSupplyMovement": "int(11)",
+        "VictimRedSupplyMovement": "int(11)",
+        "VictimBlueForceMovement": "int(11)",
+        "VictimRedForceMovement": "int(11)"
+    },
+    "OffboardVehicleAssignment": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "OffboardVehicleName": "varchar(255)",
+        "Quantity": "int(11)"
+    },
+    "DwManagerDwServer": {
+        "DwManager_PKEY": "int(11)",
+        "Name": "varchar(255)"
+    },
+    "Terrain": {
+        "PKEY": "int(11)",
+        "TerrainName": "varchar(255)",
+        "PointSequence": "int(11)",
+        "MaskProbability": "decimal(18,6)",
+        "MaskAngle": "decimal(18,6)",
+        "IsOpen": "int(11)"
+    },
+    "TbmWarningSystem": {
+        "PKEY": "int(11)",
+        "TbmWarningSystemName": "varchar(255)"
+    },
+    "FromNode": {
+        "PKEY": "int(11)",
+        "FromNodeName": "varchar(255)",
+        "OriginalFromNodeName": "varchar(255)",
+        "FromNodeMode": "varchar(255)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)"
+    },
+    "KillerShooter": {
+        "PKEY": "int(11)",
+        "KillerShooter": "varchar(255)"
+    },
+    "GroundToGroundParticipant": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "BattleId": "int(11)",
+        "BattleCycleId": "int(11)",
+        "EngagementId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "GroundUnitFraction": "decimal(18,6)"
+    },
+    "DwManagerConTableDiskUsage": {
+        "DwManager_PKEY": "int(11)",
+        "DwManagerTable_PKEY": "int(11)",
+        "MyISAMSizeMb": "decimal(18,6)",
+        "IndexSizeMb": "decimal(18,6)",
+        "ColumnStoreSizeMb": "decimal(18,6)"
+    },
+    "DirectEffectInventorySummary": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "DirectEffect_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "OnHandAtDayStart": "decimal(18,6)"
+    },
+    "FlightDependent": {
+        "PKEY": "int(11)",
+        "FlightDependentName": "varchar(255)"
+    },
+    "IadsState": {
+        "PKEY": "int(11)",
+        "IadsStateName": "varchar(255)"
+    },
+    "CAPType": {
+        "PKEY": "int(11)",
+        "Name": "varchar(255)"
+    },
+    "CAPElementStatus": {
+        "Source_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "CAPElementState_PKEY": "int(11)",
+        "CAPOrbit_PKEY": "int(11)",
+        "CAPOrbitId": "int(11)",
+        "FlightId": "int(11)",
+        "ElementId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "NumberOf": "int(11)"
+    },
+    "AEWContour": {
+        "Source_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "SignatureBand_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "FlightGroupId": "int(11)",
+        "FlightId": "int(11)",
+        "EventId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Radius": "decimal(18,6)",
+        "Altitude": "decimal(18,6)",
+        "AltitudeLevel": "int(11)",
+        "Signature": "decimal(18,6)",
+        "SignatureLevel": "int(11)"
+    },
+    "SignatureBand": {
+        "PKEY": "int(11)",
+        "SignatureBandName": "varchar(255)",
+        "SignatureBandType": "varchar(255)"
+    },
+    "EmbarkedFlight": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "TransportingAsset_PKEY": "int(11)",
+        "FlightId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)"
+    },
+    "TransferState": {
+        "PKEY": "int(11)",
+        "TransferStateName": "varchar(255)"
+    },
+    "TypeIntelTarget": {
+        "PKEY": "int(11)",
+        "TypeIntelTargetName": "varchar(255)",
+        "TimeCritical": "int(11)",
+        "AssessmentRequired": "int(11)",
+        "UnassessedPriorityDegrade": "decimal(18,6)",
+        "DevelopmentPriorityFloor": "decimal(18,6)",
+        "StrikePriorityFloor": "decimal(18,6)",
+        "AssessmentPriorityFloor": "decimal(18,6)"
+    },
+    "EmbarkedElementStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "TransportingAsset_PKEY": "int(11)",
+        "EmbarkedElement_PKEY": "int(11)",
+        "Assault_PKEY": "int(11)",
+        "LandingZone_PKEY": "int(11)",
+        "EmbarkReason_PKEY": "int(11)",
+        "QueryId": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "FlightId": "int(11)",
+        "PackageId": "int(11)",
+        "OriginalStrength": "decimal(18,6)",
+        "DeltaAmountEmbarked": "decimal(18,6)",
+        "DeltaAmountDebarked": "decimal(18,6)",
+        "DeltaFractionalStrength": "decimal(18,6)",
+        "DeltaNavalLosses": "decimal(18,6)",
+        "DeltaAirLosses": "decimal(18,6)",
+        "DeltaAssaultLosses": "decimal(18,6)",
+        "DeltaAbandoned": "decimal(18,6)"
+    },
+    "AirToAirKill": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Phase_PKEY": "int(11)",
+        "AirC3State_PKEY": "int(11)",
+        "CloudCoverBand_PKEY": "int(11)",
+        "KillerAirUnit_PKEY": "int(11)",
+        "KillerAircraft_PKEY": "int(11)",
+        "KillerSubMissionAirAsset_PKEY": "int(11)",
+        "KillerAirMunt_PKEY": "int(11)",
+        "KillerSide_PKEY": "int(11)",
+        "KillerMission_PKEY": "int(11)",
+        "VictimAirUnit_PKEY": "int(11)",
+        "VictimAircraft_PKEY": "int(11)",
+        "VictimSide_PKEY": "int(11)",
+        "VictimMission_PKEY": "int(11)",
+        "VictimTarget_PKEY": "int(11)",
+        "InteractionSetId": "int(11)",
+        "InteractionId": "int(11)",
+        "KillerFlightId": "int(11)",
+        "VictimFlightId": "int(11)",
+        "VictimsKilled": "int(11)"
+    },
+    "AirAssetDailyInventory": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "AirAsset_PKEY": "int(11)",
+        "OperSurfaceAsset_PKEY": "int(11)",
+        "HomeSurfaceAsset_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "OnHandAtDayStart": "int(11)"
+    },
+    "DwManager": {
+        "PKEY": "int(11)",
+        "DwManagerType_PKEY": "int(11)",
+        "StartTime": "varchar(255)"
+    },
+    "NavalTripwireActivation": {
+        "Source_PKEY": "int(11)",
+        "NavalTripwire_PKEY": "int(11)",
+        "ActivationTime": "decimal(18,6)",
+        "Active": "int(11)"
+    },
+    "KillerAirDefense": {
+        "PKEY": "int(11)",
+        "KillerAirDefenseName": "varchar(255)",
+        "KillerAirDefenseRefireTime": "decimal(18,6)",
+        "TrkRadarCapable": "int(11)",
+        "AcqRadarCapable": "int(11)",
+        "EwRadarCapable": "int(11)",
+        "IsDecoy": "int(11)"
+    },
+    "StoresConsumption": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Supplier_PKEY": "int(11)",
+        "Consumer_PKEY": "int(11)",
+        "Resource_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "StoresAmount": "decimal(18,6)"
+    },
+    "AirDefenseContour": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "AirDefense_PKEY": "int(11)",
+        "Radar_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "StartLatitude": "decimal(18,6)",
+        "StartLongitude": "decimal(18,6)",
+        "EndLatitude": "decimal(18,6)",
+        "EndLongitude": "decimal(18,6)",
+        "MaxRange": "decimal(18,6)"
+    },
+    "NavigationJammingState": {
+        "PKEY": "int(11)",
+        "NavigationJammingStateName": "varchar(255)"
+    },
+    "IndirectEffectInventorySummary": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "IndirectEffect_PKEY": "int(11)",
+        "OnHandAtDayStart": "decimal(18,6)"
+    },
+    "SurfaceAssetArcStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Arc_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "SimTime": "decimal(18,6)"
+    },
+    "OffboardVehicle": {
+        "PKEY": "int(11)",
+        "OffboardVehicleName": "varchar(255)"
+    },
+    "OffloadSurfaceAsset": {
+        "PKEY": "int(11)",
+        "OffloadSurfaceAssetName": "varchar(255)",
+        "OffloadSurfaceAssetType": "varchar(255)",
+        "OffloadSurfaceTargetType": "varchar(255)"
+    },
+    "CommunicationSiteStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Communication_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "DeltaNumber": "int(11)"
+    },
+    "IADSRegion": {
+        "Source_PKEY": "int(11)",
+        "IADSSector_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "RegionId": "int(11)",
+        "Latitude": "decimal(18,6)",
+        "Longitude": "decimal(18,6)",
+        "Seq": "int(11)"
+    },
+    "NavalUnitStatus": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "PortSurfaceAsset_PKEY": "int(11)",
+        "ReplenishState_PKEY": "int(11)",
+        "PortState_PKEY": "int(11)",
+        "HomePort_PKEY": "int(11)",
+        "EmconState_PKEY": "int(11)",
+        "TransferState_PKEY": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "Speed": "decimal(18,6)",
+        "Bearing": "decimal(18,6)"
+    },
+    "AreaOfInterestType": {
+        "PKEY": "int(11)",
+        "AoiType": "varchar(255)"
+    },
+    "AirToAirEscape": {
+        "Source_PKEY": "int(11)",
+        "Phase_PKEY": "int(11)",
+        "AirUnit_PKEY": "int(11)",
+        "Aircraft_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "Mission_PKEY": "int(11)",
+        "InteractionSetId": "int(11)",
+        "FlightId": "int(11)",
+        "Escapes": "int(11)"
+    },
+    "DirectedEnergyShot": {
+        "Source_PKEY": "int(11)",
+        "KillerAirUnit_PKEY": "int(11)",
+        "KillerAircraft_PKEY": "int(11)",
+        "KillerAirMunt_PKEY": "int(11)",
+        "KillerSide_PKEY": "int(11)",
+        "KillerMission_PKEY": "int(11)",
+        "Phase_PKEY": "int(11)",
+        "KillerFlightId": "int(11)",
+        "VictimFlightId": "int(11)",
+        "DeVictimType": "varchar(255)",
+        "DeVictimName": "varchar(255)",
+        "SimTime": "decimal(18,6)",
+        "KillerShots": "int(11)",
+        "KillerShotSecs": "decimal(18,6)",
+        "VictimsDefeated": "int(11)"
+    },
+    "Event": {
+        "PKEY": "int(11)",
+        "EventName": "varchar(255)"
+    },
+    "SupplyType": {
+        "PKEY": "int(11)",
+        "SupplyTypeName": "varchar(255)"
+    },
+    "SurfaceAssetArc": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Arc_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "FromNode_PKEY": "int(11)",
+        "ToNode_PKEY": "int(11)",
+        "RecordId": "int(11)"
+    },
+    "HomeSurfaceAsset": {
+        "PKEY": "int(11)",
+        "HomeSurfaceAssetName": "varchar(255)",
+        "HomeSurfaceAssetType": "varchar(255)",
+        "HomeSurfaceTargetType": "varchar(255)"
+    },
+    "AirToAirCounterMuntShot": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Phase_PKEY": "int(11)",
+        "KillerAirUnit_PKEY": "int(11)",
+        "KillerAircraft_PKEY": "int(11)",
+        "KillerAirMunt_PKEY": "int(11)",
+        "KillerSide_PKEY": "int(11)",
+        "KillerMission_PKEY": "int(11)",
+        "VictimAirMunt_PKEY": "int(11)",
+        "VictimSide_PKEY": "int(11)",
+        "VictimMission_PKEY": "int(11)",
+        "InteractionSetId": "int(11)",
+        "InteractionId": "int(11)",
+        "KillerFlightId": "int(11)",
+        "VictimFlightId": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "KillerCmShots": "int(11)",
+        "KillerCmShotSeconds": "decimal(18,6)",
+        "VictimsDefeated": "int(11)"
+    },
+    "SuperiorCommand": {
+        "PKEY": "int(11)",
+        "SuperiorCommandName": "varchar(255)"
+    },
+    "OrbitalAssetStatus": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "OrbitalAsset_PKEY": "int(11)",
+        "OrbitalAssetState_PKEY": "int(11)",
+        "Event_PKEY": "int(11)",
+        "SequenceId": "int(11)",
+        "SimTime": "decimal(18,6)"
+    },
+    "RemoteEngageType": {
+        "PKEY": "int(11)",
+        "RemoteEngageTypeName": "varchar(255)",
+        "RemoteEngageClassName": "varchar(255)"
+    },
+    "AirToSurfaceShot": {
+        "Source_PKEY": "int(11)",
+        "Day_PKEY": "int(11)",
+        "KillerAircraft_PKEY": "int(11)",
+        "KillerSubMissionAirAsset_PKEY": "int(11)",
+        "KillerAirUnit_PKEY": "int(11)",
+        "KillerSide_PKEY": "int(11)",
+        "KillerMission_PKEY": "int(11)",
+        "KillerAirMunt_PKEY": "int(11)",
+        "VictimSurfaceAsset_PKEY": "int(11)",
+        "VictimSide_PKEY": "int(11)",
+        "LossType_PKEY": "int(11)",
+        "NavigationJammingState_PKEY": "int(11)",
+        "NavigationPrecisionState_PKEY": "int(11)",
+        "InteractionSetId": "int(11)",
+        "InteractionId": "int(11)",
+        "PackageId": "int(11)",
+        "FlightId": "int(11)",
+        "SubMissionFlightId": "int(11)",
+        "SimTime": "decimal(18,6)",
+        "KillerOrigNumMunition": "int(11)",
+        "KillerShots": "int(11)",
+        "NumberKills": "decimal(18,6)",
+        "PrimaryKills": "decimal(18,6)",
+        "SecondaryKills": "decimal(18,6)",
+        "RunwayCuts": "int(11)",
+        "AirDefenseLosses": "int(11)"
+    },
+    "SpecEffGroup": {
+        "PKEY": "int(11)",
+        "GroupID": "varchar(255)"
+    },
+    "DamageAssessmentState": {
+        "PKEY": "int(11)",
+        "DamageAssessmentStateName": "varchar(255)"
+    },
+    "CAPOrbit": {
+        "PKEY": "int(11)",
+        "Name": "varchar(255)"
+    },
+    "GroundEngagementOutcome": {
+        "Source_PKEY": "int(11)",
+        "StormPosture_PKEY": "int(11)",
+        "BattleCycleId": "int(11)",
+        "EngagementId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "MovementDistance": "decimal(18,6)",
+        "ForceRatio": "decimal(18,6)",
+        "Width": "decimal(18,6)"
+    },
+    "OrbitalAssetState": {
+        "PKEY": "int(11)",
+        "OrbitalAssetStateName": "varchar(255)"
+    },
+    "NavalEwContour": {
+        "Source_PKEY": "int(11)",
+        "SurfaceAsset_PKEY": "int(11)",
+        "Side_PKEY": "int(11)",
+        "SignatureBand_PKEY": "int(11)",
+        "RecordId": "int(11)",
+        "StartTime": "decimal(18,6)",
+        "EndTime": "decimal(18,6)",
+        "StartLatitude": "decimal(18,6)",
+        "StartLongitude": "decimal(18,6)",
+        "Radius": "decimal(18,6)",
+        "Altitude": "decimal(18,6)",
+        "AltitudeLevel": "int(11)",
+        "Signature": "decimal(18,6)",
+        "SignatureLevel": "int(11)"
+    },
+    "KillerSubMissionAirAsset": {
+        "PKEY": "int(11)",
+        "KillerSubMissionAirAssetName": "varchar(255)"
+    },
+    "PerfEvalGlobal": {
+        "Source_PKEY": "int(11)",
+        "Type": "varchar(255)",
+        "CPUTime": "decimal(18,6)"
+    },
+    "VictimCategory": {
+        "PKEY": "int(11)",
+        "CategoryName": "varchar(255)"
+    },
+    "PortSurfaceAsset": {
+        "PKEY": "int(11)",
+        "PortSurfaceAssetName": "varchar(255)",
+        "PortSurfaceAssetType": "varchar(255)",
+        "PortSurfaceTargetType": "varchar(255)"
+    },
+    "DwManagerThreads": {
+        "DwManager_PKEY": "int(11)",
+        "Threads": "int(11)"
+    },
+    "ProcDataDict": {
+        "DataDictId_PKEY": "int(11)",
+        "ProcDataDictType_PKEY": "int(11)",
+        "ProcName": "varchar(255)"
+    },
+    "AirAssetConfiguration": {
+        "PKEY": "int(11)",
+        "ConfigurationName": "varchar(255)",
+        "SignatureName": "varchar(255)",
+        "FuelConfigurationName": "varchar(255)"
+    }
+}
