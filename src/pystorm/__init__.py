@@ -15,6 +15,7 @@ from pystorm.errors import (
     UnknownNameError,
     UnknownTableError,
 )
+from pystorm.geo import add_current_location, interpolate_position
 from pystorm.filters import Filter, between, eq, ge, gt, isin, le, like, lt, ne, notin, notlike
 from pystorm.query import Query
 from pystorm.info import DatabaseInfo, ProcessingStep
@@ -51,12 +52,14 @@ __all__ = [
     "UnknownNameError",
     "UnknownTableError",
     "__version__",
+    "add_current_location",
     "between",
     "connect",
     "connect_many",
     "eq",
     "ge",
     "gt",
+    "interpolate_position",
     "isin",
     "le",
     "like",
