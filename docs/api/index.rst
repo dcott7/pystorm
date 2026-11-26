@@ -45,6 +45,12 @@ Run selection
 .. automodule:: pystorm.runs
    :members:
 
+Positions
+---------
+
+.. automodule:: pystorm.geo
+   :members: interpolate_position, add_current_location
+
 Schema
 ------
 
