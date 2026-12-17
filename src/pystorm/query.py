@@ -9,6 +9,13 @@ can be kept and reused::
 
 Filters are checked as soon as they are added, before anything runs.
 
+Tables that record changes (``DeltaNumber``...) are turned into the state
+they add up to with :meth:`BaseQuery.state`, which keeps the running totals
+right whatever filters are used (see :mod:`pystorm.running`)::
+
+    sites = db.query("AirDefenseElementStatus").where(SimTime=ps.between(2, 5))
+    sites.state("DeltaNumber", by="AirDefenseElementName").fetch()
+
 The same builder works on one database (:class:`Query`) and on a set of
 databases (:class:`pystorm.dbset.MultiQuery`).
 """
@@ -22,6 +29,7 @@ import pandas as pd
 
 from pystorm.errors import InvalidFilterError, InvalidQueryError, close_matches
 from pystorm.filters import Filter, as_filter, is_number, like_matches
+from pystorm.running import Running, check_filter, plan, running_frame, state_name
 from pystorm.schema import ColumnType
 from pystorm.sqlgen import COUNT_COLUMN, Aggregate, Statement, inline, render
 from pystorm.views import ResultColumn, View
@@ -53,9 +61,11 @@ class QueryState(NamedTuple):
     filters: Tuple[Tuple[str, Filter], ...] = ()
     aggregate: Optional[Aggregate] = None
     limit: Optional[int] = None
+    running: Optional[Running] = None
 
     def output_columns(self, view: View) -> List[str]:
-        """Result columns, in order, without ``Database``."""
+        """Result columns, in order, without ``Database`` (not for running totals,
+        whose columns :func:`~pystorm.running.running_frame` sets)."""
         if self.aggregate is not None:
             values = [COUNT_COLUMN] if self.aggregate.func == "count" else list(self.aggregate.values)
             return list(self.aggregate.by) + values
@@ -66,9 +76,13 @@ class QueryState(NamedTuple):
 
     def used_columns(self, view: View) -> List[str]:
         """Every result column the query reads (output, filters, groups, values)."""
-        names = self.output_columns(view) if self.aggregate is None else list(
-            self.aggregate.by + self.aggregate.values
-        )
+        if self.running is not None:
+            run = self.running
+            names = list(RUN_COLUMNS + run.by + run.values) + [run.time]
+        elif self.aggregate is not None:
+            names = list(self.aggregate.by + self.aggregate.values)
+        else:
+            names = self.output_columns(view)
         names += [name for name, _ in self.filters]
         return list(dict.fromkeys(names))
 
@@ -87,6 +101,40 @@ class BaseQuery(abc.ABC):
     @abc.abstractmethod
     def _known_values(self, column: ResultColumn) -> FrozenSet[str]:
         """Values that exist in a dimension text column."""
+
+    @abc.abstractmethod
+    def _fetch_state(self, state: QueryState) -> pd.DataFrame:
+        """Run one plain (non-running) state; the first column is ``Database``."""
+
+    @abc.abstractmethod
+    def _database_names(self) -> List[str]:
+        """The databases this query runs on, in order."""
+
+    def _plain_states(self) -> List[Tuple[str, QueryState]]:
+        """The database queries to run, each with a label (empty for a single query)."""
+        state = self._state
+        if state.running is None:
+            return [("", state)]
+        run = state.running
+        steps = plan(state.filters, run)
+        keys = RUN_COLUMNS + run.by
+        window = QueryState(filters=steps.window, aggregate=Aggregate("sum", run.values, keys + (run.time,)))
+        if steps.start is None:
+            return [("changes per time", window)]
+        start = QueryState(filters=steps.start, aggregate=Aggregate("sum", run.values, keys))
+        return [("starting state", start), ("changes in the window", window)]
+
+    def fetch(self) -> pd.DataFrame:
+        """Run the query. The first column is ``Database``."""
+        state = self._state
+        if state.running is None:
+            return self._fetch_state(state)
+        frames = [self._fetch_state(s) for _, s in self._plain_states()]
+        start = frames[0] if len(frames) == 2 else None
+        start_time = plan(state.filters, state.running).start_time
+        return running_frame(
+            state.running, RUN_COLUMNS, DATABASE_COLUMN, start_time, start, frames[-1], self._database_names()
+        )
 
     def _copy(self: Q, **changes: Any) -> Q:
         return self._with_state(self._state._replace(**changes))
@@ -115,6 +163,8 @@ class BaseQuery(abc.ABC):
             column = self._view.column(name)
             condition = as_filter(value)
             self._check(column, condition)
+            if self._state.running is not None:
+                check_filter(name, condition, self._state.running, RUN_COLUMNS)
             added.append((name, condition))
         return self._copy(filters=self._state.filters + tuple(added))
 
@@ -122,6 +172,8 @@ class BaseQuery(abc.ABC):
         """Return at most ``rows`` rows (per database) — ``None`` removes the limit."""
         if rows is not None and (isinstance(rows, bool) or not isinstance(rows, int) or rows < 0):
             raise InvalidQueryError("limit must be a whole number >= 0, not {!r}".format(rows))
+        if rows is not None and self._state.running is not None:
+            raise InvalidQueryError("state() returns every change; limit does not apply to it")
         return self._copy(limit=rows)
 
     def sum(self: Q, values: Names, by: Optional[Names] = None) -> Q:
@@ -139,6 +191,44 @@ class BaseQuery(abc.ABC):
     def count(self: Q, by: Optional[Names] = None) -> Q:
         """Number of rows per rep and per ``by`` column, in a column called ``count``."""
         return self._aggregated("count", (), names_of(by))
+
+    def state(self: Q, values: Names, by: Optional[Names] = None, time: str = "SimTime") -> Q:
+        """Running totals of change columns: the state they add up to over time.
+
+        For each rep and ``by`` group, returns one row per ``time`` value at
+        which something changed, with the total of ``values`` up to and
+        including that time. ``DeltaNumber`` becomes ``Number``,
+        ``InFlightDelta`` becomes ``InFlight``, other names get
+        ``Cumulative`` in front.
+
+        Filters on ``Scenario``, ``Rep`` and the ``by`` columns are allowed;
+        a filter on ``time`` picks a window, with each total starting from
+        its state at the window start. Any other filter is refused, because
+        dropping changes from the middle of a total makes it wrong. See
+        :mod:`pystorm.running`.
+
+        Raises:
+            InvalidQueryError: a filter, value or limit that cannot work with
+                running totals.
+        """
+        names, groups = names_of(values), names_of(by)
+        if time in groups:
+            raise InvalidQueryError("{} is the time column of state(); leave it out of by".format(time))
+        checked = self._aggregated("sum", names, groups + (time,))
+        if self._view.column(time).type not in NUMERIC_TYPES:
+            raise InvalidQueryError("state() needs a numeric time column, but {} is text".format(time))
+        if self._state.limit is not None:
+            raise InvalidQueryError("state() returns every change; remove the limit first")
+        clash = [state_name(v) for v in names if state_name(v) in self._view.names]
+        if clash:
+            raise InvalidQueryError(
+                "state of {} would be called {}, which is already a column".format(
+                    names[[state_name(v) for v in names].index(clash[0])], clash[0])
+            )
+        running = Running(names, tuple(dict.fromkeys(groups)), time)
+        for name, condition in self._state.filters:
+            check_filter(name, condition, running, RUN_COLUMNS)
+        return checked._copy(aggregate=None, running=running)
 
     def _aggregated(self: Q, func: str, values: Tuple[str, ...], by: Tuple[str, ...]) -> Q:
         view = self._view
@@ -159,7 +249,7 @@ class BaseQuery(abc.ABC):
         if overlap:
             raise InvalidQueryError("{} cannot be both a value and a group".format(overlap[0]))
         keys = tuple(dict.fromkeys(RUN_COLUMNS + by))
-        return self._copy(aggregate=Aggregate(func, values, keys))
+        return self._copy(aggregate=Aggregate(func, values, keys), running=None)
 
     def _check(self, column: ResultColumn, condition: Filter) -> None:
         is_like = condition.op in ("like", "not like")
@@ -220,21 +310,36 @@ class Query(BaseQuery):
     def _known_values(self, column: ResultColumn) -> FrozenSet[str]:
         return self._db._distinct(column.table, column.column)
 
+    def _database_names(self) -> List[str]:
+        return [self._db.name]
+
     @property
     def statement(self) -> Statement:
-        """The SQL with placeholders, and its parameters."""
+        """The SQL with placeholders, and its parameters.
+
+        Raises:
+            InvalidQueryError: for :meth:`state`, which runs one or two
+                queries; use :meth:`to_sql` to see them.
+        """
+        if self._state.running is not None:
+            raise InvalidQueryError("state() can run two queries; see to_sql() for both")
         return statement_for(self._view, self._db, self._state)
 
     def to_sql(self) -> str:
         """The SQL with values written in, to read or paste into a SQL client.
 
         pystorm itself always sends values separately (as bound parameters).
+        :meth:`state` queries show each query under a ``--`` comment.
         """
-        return inline(self.statement, self._db.backend.dialect.placeholder)
+        placeholder = self._db.backend.dialect.placeholder
+        parts = []
+        for label, state in self._plain_states():
+            sql = inline(statement_for(self._view, self._db, state), placeholder)
+            parts.append("-- {}\n{}".format(label, sql) if label else sql)
+        return "\n\n".join(parts)
 
-    def fetch(self) -> pd.DataFrame:
-        """Run the query. The first column is ``Database``."""
-        statement = self.statement
+    def _fetch_state(self, state: QueryState) -> pd.DataFrame:
+        statement = statement_for(self._view, self._db, state)
         frame = self._db.backend.fetch(statement.sql, statement.params)
         frame.insert(0, DATABASE_COLUMN, self._db.name)
         return frame
