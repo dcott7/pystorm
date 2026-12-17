@@ -1,0 +1,39 @@
+// Example Car.dat
+
+Begin Car_File
+Begin Default_Params
+Default_Icon: "Dot"
+End Default_Params
+Begin Type_Car_List
+ID: "Accord" {
+    Icon: "square"
+    Begin Speed_Profile
+    ID: "V8" {
+        //Avg miles/hr
+        // Highway  City
+        65          35
+    }
+    ID: "V6" {
+        //Avg miles/hr
+        // Highway  City
+        60          30.0
+    }
+    End Speed_Profile
+    Begin MPG_Profile
+    ID: "V8" {
+        //Avg miles/hr
+        // Highway  City
+        21          17
+    }
+    ID: "V6" {
+        //Avg miles/hr
+        // Highway  City
+        23          19
+    }
+    End MPG_Profile
+    // More entries and sections...
+}
+// ... other car definitions
+End Type_Car_List
+// other sections...
+End Car_File
