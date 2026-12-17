@@ -21,7 +21,7 @@ Any other table (dimension, DOE, metadata...) is shown as it is stored.
 from __future__ import annotations
 
 from collections import Counter
-from typing import Callable, Dict, List, NamedTuple, Optional
+from typing import Callable, Dict, List, NamedTuple, Optional, Tuple
 
 from pystorm.errors import UnknownNameError, close_matches
 from pystorm.schema import FK_SUFFIX, PKEY, SOURCE_TABLE, ColumnType, Schema, TableKind
@@ -32,12 +32,41 @@ SOURCE_ALIAS = SOURCE_TABLE
 each ``<X>_PKEY`` points at a different table, so the names never collide."""
 
 
+class NameLookup(NamedTuple):
+    """Groups of a base dimension's members, keyed by member name.
+
+    Rendered as a derived table, one row per name::
+
+        SELECT <base>.<name_column>, MAX(<table>.<column>) AS <column>, ...
+        FROM <base> JOIN <table> ON <table>.<key> = <base>.PKEY
+        GROUP BY <base>.<name_column>
+
+    Grouping by name means a name stored twice in ``base`` can never
+    duplicate fact rows.
+    """
+
+    base: str
+    name_column: str
+    key: str
+    columns: Tuple[str, ...]
+
+
 class Join(NamedTuple):
-    """``LEFT JOIN <table> ON <table>.PKEY = f.<fact_column>`` (``alias`` is the table name)."""
+    """``LEFT JOIN <table> <alias> ON <alias>.<key> = <left>.<fact_column>``.
+
+    The alias is left out of the SQL when it equals the table name.
+    """
 
     table: str
     alias: str
     fact_column: str
+    """Column of ``left`` that the join matches on."""
+    key: str = PKEY
+    """Column of the joined table that the join matches on."""
+    left: str = FACT_ALIAS
+    """Alias of the table holding ``fact_column``."""
+    lookup: Optional[NameLookup] = None
+    """When set, join this derived table instead of ``table`` itself."""
 
 
 class ResultColumn(NamedTuple):
@@ -55,6 +84,8 @@ class ResultColumn(NamedTuple):
     type: ColumnType
     join: Optional[Join]
     """The join needed to read it; ``None`` for columns of the main table."""
+    parent: Optional[Join] = None
+    """A join that must come before :attr:`join` (whose ``left`` it provides)."""
 
     @property
     def from_dimension(self) -> bool:

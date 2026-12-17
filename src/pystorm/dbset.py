@@ -40,12 +40,12 @@ from pystorm.database import DESCRIBE_COLUMNS, Database
 from pystorm.backends.mariadb import MariaDBBackend
 from pystorm.connection import ConnectionSpec
 from pystorm.errors import (
-    PystormError, SchemaMismatchError, SchemaMismatchWarning, UnknownNameError, UnknownTableError,
+    GroupingMissingError, PystormError, SchemaMismatchError, SchemaMismatchWarning, UnknownNameError, UnknownTableError,
     close_matches,
 )
 from pystorm.info import DatabaseInfo, rep_ranges
 from pystorm.query import (
-    DATABASE_COLUMN, BaseQuery, Names, QueryState, statement_for,
+    DATABASE_COLUMN, BaseQuery, Names, QueryState, names_of, statement_for,
 )
 from pystorm.sqlgen import Aggregate, inline
 from pystorm.schema import TableKind
@@ -130,13 +130,14 @@ class DatabaseSet:
         """Table names found in any of the databases, sorted."""
         return sorted({name for db in self for name in db.tables(kind)})
 
-    def describe(self, table: str) -> pd.DataFrame:
+    def describe(self, table: str, groupings: Optional[Names] = None) -> pd.DataFrame:
         """Like :meth:`Database.describe`, plus a ``MissingIn`` column listing
         the databases that lack each column."""
-        view = self._merged_view(table)
+        grouped = names_of(groupings)
+        view = self._merged_view(table, grouped)
         rows = []
         for column in view.columns:
-            missing = [db.name for db in self if column.name not in self._view_names(db, table)]
+            missing = [db.name for db in self if column.name not in self._view_names(db, table, grouped)]
             rows.append((column.name, column.type.value, column.table, column.column, ", ".join(missing)))
         return pd.DataFrame(rows, columns=DESCRIBE_COLUMNS + ["MissingIn"])
 
@@ -179,35 +180,54 @@ class DatabaseSet:
 
     # -- queries -------------------------------------------------------------
 
-    def query(self, table: str) -> "MultiQuery":
-        """Start a query that runs on every database. Same methods as
-        :class:`~pystorm.query.Query`."""
-        return MultiQuery(self, self._merged_view(table))
+    def query(self, table: str, groupings: Optional[Names] = None) -> "MultiQuery":
+        """Start a query that runs on every database. Same arguments as
+        :meth:`Database.query`, and same methods as :class:`~pystorm.query.Query`.
+
+        Raises:
+            GroupingMissingError: a grouping table is missing or empty in any
+                database (the message lists them all).
+        """
+        grouped = names_of(groupings)
+        return MultiQuery(self, self._merged_view(table, grouped, check=True), groupings=grouped)
 
     def table(
-        self, table: str, columns: Optional[Sequence[str]] = None, limit: Optional[int] = None, **filters: Any
+        self,
+        table: str,
+        columns: Optional[Sequence[str]] = None,
+        limit: Optional[int] = None,
+        groupings: Optional[Names] = None,
+        **filters: Any
     ) -> pd.DataFrame:
         """:meth:`Database.table` on every database, stacked. ``limit`` is per database."""
-        query = self.query(table).where(**filters).limit(limit)
+        query = self.query(table, groupings).where(**filters).limit(limit)
         if columns is not None:
             query = query.select(*columns)
         return query.fetch()
 
-    def sum(self, table: str, values: Names, by: Optional[Names] = None, **filters: Any) -> pd.DataFrame:
+    def sum(
+        self, table: str, values: Names, by: Optional[Names] = None, groupings: Optional[Names] = None, **filters: Any
+    ) -> pd.DataFrame:
         """:meth:`Database.sum` on every database, stacked."""
-        return self.query(table).where(**filters).sum(values, by).fetch()
+        return self.query(table, groupings).where(**filters).sum(values, by).fetch()
 
-    def count(self, table: str, by: Optional[Names] = None, **filters: Any) -> pd.DataFrame:
+    def count(
+        self, table: str, by: Optional[Names] = None, groupings: Optional[Names] = None, **filters: Any
+    ) -> pd.DataFrame:
         """:meth:`Database.count` on every database, stacked."""
-        return self.query(table).where(**filters).count(by).fetch()
+        return self.query(table, groupings).where(**filters).count(by).fetch()
 
-    def min(self, table: str, values: Names, by: Optional[Names] = None, **filters: Any) -> pd.DataFrame:
+    def min(
+        self, table: str, values: Names, by: Optional[Names] = None, groupings: Optional[Names] = None, **filters: Any
+    ) -> pd.DataFrame:
         """:meth:`Database.min` on every database, stacked."""
-        return self.query(table).where(**filters).min(values, by).fetch()
+        return self.query(table, groupings).where(**filters).min(values, by).fetch()
 
-    def max(self, table: str, values: Names, by: Optional[Names] = None, **filters: Any) -> pd.DataFrame:
+    def max(
+        self, table: str, values: Names, by: Optional[Names] = None, groupings: Optional[Names] = None, **filters: Any
+    ) -> pd.DataFrame:
         """:meth:`Database.max` on every database, stacked."""
-        return self.query(table).where(**filters).max(values, by).fetch()
+        return self.query(table, groupings).where(**filters).max(values, by).fetch()
 
     def sql(self, text: str, params: Sequence[Any] = (), add_run_info: bool = False) -> pd.DataFrame:
         """:meth:`Database.sql` on every database, stacked.
@@ -219,21 +239,38 @@ class DatabaseSet:
 
     # -- internals -------------------------------------------------------------
 
-    def _view_names(self, db: Database, table: str) -> FrozenSet[str]:
-        return frozenset(db._view(table).names) if table in db.schema else frozenset()
+    def _view_names(self, db: Database, table: str, groupings: Tuple[str, ...] = ()) -> FrozenSet[str]:
+        return frozenset(db._view(table, groupings).names) if table in db.schema else frozenset()
 
-    def _merged_view(self, table: str) -> View:
-        """Every result column of ``table`` found in any database, in first-seen order."""
-        views = [db._view(table) for db in self if table in db.schema]
-        if not views:
+    def _merged_view(self, table: str, groupings: Tuple[str, ...] = (), check: bool = False) -> View:
+        """Every result column of ``table`` found in any database, in first-seen order.
+
+        With ``check``, also make sure every grouping table has rows.
+        """
+        if not any(table in db.schema for db in self):
             raise UnknownTableError(table, close_matches(table, self.tables()))
+        views = []
+        problems = []
+        for db in self:
+            if table not in db.schema:
+                continue
+            try:
+                view = db._view(table, groupings)
+                if check:
+                    db._check_groupings(view)
+            except GroupingMissingError as error:
+                problems.append("{}: {}".format(db.name, error))
+                continue
+            views.append(view)
+        if problems:
+            raise GroupingMissingError("\n".join(problems))
         columns: "OrderedDict[str, ResultColumn]" = OrderedDict()
         for view in views:
             for column in view.columns:
                 columns.setdefault(column.name, column)
         return View(table, views[0].kind, list(columns.values()))
 
-    def _differences(self, table: str, used: Sequence[str]) -> List[str]:
+    def _differences(self, table: str, used: Sequence[str], groupings: Tuple[str, ...] = ()) -> List[str]:
         """Human-readable differences in ``table`` affecting the ``used`` columns."""
         lines = []
         missing_table = [db.name for db in self if table not in db.schema]
@@ -241,7 +278,8 @@ class DatabaseSet:
             lines.append("table {} is missing in {}".format(table, ", ".join(missing_table)))
         have = [db for db in self if table in db.schema]
         for name in used:
-            columns = {db.name: db._view(table).column(name) for db in have if name in db._view(table).names}
+            views = {db.name: db._view(table, groupings) for db in have}
+            columns = {db: view.column(name) for db, view in views.items() if name in view.names}
             lacking = [db.name for db in have if db.name not in columns]
             if lacking:
                 lines.append("column {} is missing in {}".format(name, ", ".join(lacking)))
@@ -270,12 +308,22 @@ class MultiQuery(BaseQuery):
     Create it with :meth:`DatabaseSet.query`.
     """
 
-    def __init__(self, dbs: DatabaseSet, view: View, state: Optional[QueryState] = None) -> None:
+    def __init__(
+        self,
+        dbs: DatabaseSet,
+        view: View,
+        state: Optional[QueryState] = None,
+        groupings: Tuple[str, ...] = (),
+    ) -> None:
         super().__init__(view, state)
         self._dbs = dbs
+        self._groupings = groupings
 
     def _with_state(self, state: QueryState) -> "MultiQuery":
-        return MultiQuery(self._dbs, self._view, state)
+        return MultiQuery(self._dbs, self._view, state, self._groupings)
+
+    def _db_view(self, db: Database) -> View:
+        return db._view(self._view.table, self._groupings)
 
     def _known_values(self, column: ResultColumn) -> FrozenSet[str]:
         """Values found in that dimension column in *any* database."""
@@ -288,10 +336,11 @@ class MultiQuery(BaseQuery):
     def _plans(self) -> List[Tuple[Database, Optional[QueryState]]]:
         """For each database, the query adapted to its columns (``None`` = skip it)."""
         table = self._view.table
-        self._dbs._handle_mismatch(table, self._dbs._differences(table, self._state.used_columns(self._view)))
+        used = self._state.used_columns(self._view)
+        self._dbs._handle_mismatch(table, self._dbs._differences(table, used, self._groupings))
         plans: List[Tuple[Database, Optional[QueryState]]] = []
         for db in self._dbs:
-            plans.append((db, _adapt(self._state, db._view(table)) if table in db.schema else None))
+            plans.append((db, _adapt(self._state, self._db_view(db)) if table in db.schema else None))
         return plans
 
     def statements(self) -> Dict[str, str]:
@@ -302,8 +351,8 @@ class MultiQuery(BaseQuery):
         result = {}
         for db, state in self._plans():
             if state is not None:
-                view = db._view(self._view.table)
-                result[db.name] = inline(statement_for(view, db, state), db.backend.dialect.placeholder)
+                statement = statement_for(self._db_view(db), db, state)
+                result[db.name] = inline(statement, db.backend.dialect.placeholder)
         return result
 
     def to_sql(self) -> str:
@@ -316,7 +365,7 @@ class MultiQuery(BaseQuery):
         for db, state in self._plans():
             if state is None:
                 continue
-            statement = statement_for(db._view(self._view.table), db, state)
+            statement = statement_for(self._db_view(db), db, state)
             frame = db.backend.fetch(statement.sql, statement.params)
             frame.insert(0, DATABASE_COLUMN, db.name)
             frames.append(frame)

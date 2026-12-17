@@ -69,6 +69,14 @@ class InvalidQueryError(PystormError, ValueError):
     """A query is not possible, e.g. summing a text column."""
 
 
+class GroupingMissingError(PystormError):
+    """A query asks for groupings that a database does not have.
+
+    Grouping tables (``<Dim>UserDefined``) are made in the sim GUI, and a sim
+    rerun empties them.
+    """
+
+
 class SchemaMismatchError(PystormError):
     """Databases in a set differ in a table or column a query uses.
 

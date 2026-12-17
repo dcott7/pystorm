@@ -68,6 +68,13 @@ def shot(source: int, side: int, munt: int, time: float, shots: int, kills: int)
     }
 
 
+def a2a(source: int, killer: int, victim: int, mission: int, shots: int) -> Dict[str, Any]:
+    return {
+        "Source_PKEY": source, "KillerAircraft_PKEY": killer, "VictimAircraft_PKEY": victim,
+        "KillerMission_PKEY": mission, "KillerShots": shots,
+    }
+
+
 def sample_rows() -> Dict[str, List[Dict[str, Any]]]:
     """Two scenarios: Base reps 1-3 (rep 2 failed), Surge reps 1-2 plus a
     rep 3 that is recorded in ExcursionStatus but wrote no output."""
@@ -127,6 +134,33 @@ def sample_rows() -> Dict[str, List[Dict[str, Any]]]:
             shot(2, side=1, munt=1, time=1.00, shots=9, kills=9),
             shot(3, side=1, munt=1, time=1.30, shots=4, kills=2),
             shot(4, side=2, munt=2, time=1.05, shots=1, kills=1),
+        ],
+        # Groupings: F-16C is stored twice in Aircraft (both Fighter), MiG-21
+        # has no group. Role tables use their own PKEYs and are matched by name.
+        "Aircraft": [
+            {"PKEY": i, "AircraftName": n}
+            for i, n in enumerate(["F-16C", "F-35A", "B-52H", "Su-27", "F-16C", "MiG-21"], 1)
+        ],
+        "AircraftUserDefined": [
+            {"Aircraft_PKEY": i, "AircraftClass": c}
+            for i, c in enumerate(["Fighter", "Fighter", "Bomber", "Fighter", "Fighter"], 1)
+        ],
+        "KillerAircraft": [
+            {"PKEY": i, "KillerAircraftName": n} for i, n in enumerate(["F-16C", "F-35A", "Su-27"], 1)
+        ],
+        "VictimAircraft": [
+            {"PKEY": i, "VictimAircraftName": n} for i, n in enumerate(["Su-27", "B-52H", "MiG-21", "F-16C"], 1)
+        ],
+        "MissionUserDefined": [
+            {"Mission_PKEY": 1, "MetaMission": "Air"}, {"Mission_PKEY": 2, "MetaMission": "Ground"},
+        ],
+        "KillerMission": [{"PKEY": 1, "KillerMissionName": "Strike"}, {"PKEY": 2, "KillerMissionName": "CAP"}],
+        "AirToAirShotSummary": [
+            a2a(1, killer=1, victim=1, mission=2, shots=2),
+            a2a(1, killer=2, victim=3, mission=1, shots=3),
+            a2a(1, killer=3, victim=4, mission=2, shots=4),
+            a2a(1, killer=1, victim=2, mission=2, shots=5),
+            a2a(3, killer=2, victim=1, mission=2, shots=1),
         ],
         "AirRefueling": [
             refuel(1, mission=1, side=1, fuel=100, pct=0.25),

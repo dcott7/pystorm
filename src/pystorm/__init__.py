@@ -5,6 +5,7 @@ from pystorm.connection import ConnectionSpec
 from pystorm.database import Database, connect
 from pystorm.dbset import DatabaseSet, MultiQuery, connect_many
 from pystorm.errors import (
+    GroupingMissingError,
     IncompleteRepsWarning,
     InvalidFilterError,
     InvalidQueryError,
@@ -33,6 +34,7 @@ __all__ = [
     "DatabaseSet",
     "Dialect",
     "Filter",
+    "GroupingMissingError",
     "IncompleteRepsWarning",
     "InvalidFilterError",
     "InvalidQueryError",

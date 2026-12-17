@@ -37,7 +37,8 @@ Names = Union[str, Sequence[str]]
 Q = TypeVar("Q", bound="BaseQuery")
 
 
-def _names(value: Optional[Names]) -> Tuple[str, ...]:
+def names_of(value: Optional[Names]) -> Tuple[str, ...]:
+    """One name or several, as a tuple."""
     if value is None:
         return ()
     if isinstance(value, str):
@@ -125,19 +126,19 @@ class BaseQuery(abc.ABC):
 
     def sum(self: Q, values: Names, by: Optional[Names] = None) -> Q:
         """Sum numeric ``values`` per rep and per ``by`` column, in the database."""
-        return self._aggregated("sum", _names(values), _names(by))
+        return self._aggregated("sum", names_of(values), names_of(by))
 
     def min(self: Q, values: Names, by: Optional[Names] = None) -> Q:
         """Smallest of ``values`` per rep and per ``by`` column, in the database."""
-        return self._aggregated("min", _names(values), _names(by))
+        return self._aggregated("min", names_of(values), names_of(by))
 
     def max(self: Q, values: Names, by: Optional[Names] = None) -> Q:
         """Largest of ``values`` per rep and per ``by`` column, in the database."""
-        return self._aggregated("max", _names(values), _names(by))
+        return self._aggregated("max", names_of(values), names_of(by))
 
     def count(self: Q, by: Optional[Names] = None) -> Q:
         """Number of rows per rep and per ``by`` column, in a column called ``count``."""
-        return self._aggregated("count", (), _names(by))
+        return self._aggregated("count", (), names_of(by))
 
     def _aggregated(self: Q, func: str, values: Tuple[str, ...], by: Tuple[str, ...]) -> Q:
         view = self._view
@@ -242,4 +243,4 @@ class Query(BaseQuery):
         return "<Query on {}.{}>\n{}".format(self._db.name, self._view.table, self.to_sql())
 
 
-__all__ = ["BaseQuery", "COUNT_COLUMN", "DATABASE_COLUMN", "Query", "QueryState", "RUN_COLUMNS"]
+__all__ = ["BaseQuery", "COUNT_COLUMN", "DATABASE_COLUMN", "Query", "QueryState", "RUN_COLUMNS", "names_of"]
