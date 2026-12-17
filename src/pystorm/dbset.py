@@ -229,6 +229,18 @@ class DatabaseSet:
         """:meth:`Database.max` on every database, stacked."""
         return self.query(table, groupings).where(**filters).max(values, by).fetch()
 
+    def state(
+        self,
+        table: str,
+        values: Names,
+        by: Optional[Names] = None,
+        time: str = "SimTime",
+        groupings: Optional[Names] = None,
+        **filters: Any
+    ) -> pd.DataFrame:
+        """:meth:`Database.state` on every database, stacked."""
+        return self.query(table, groupings).where(**filters).state(values, by, time).fetch()
+
     def sql(self, text: str, params: Sequence[Any] = (), add_run_info: bool = False) -> pd.DataFrame:
         """:meth:`Database.sql` on every database, stacked.
 
@@ -333,43 +345,48 @@ class MultiQuery(BaseQuery):
                 known |= db._distinct(column.table, column.column)
         return known
 
-    def _plans(self) -> List[Tuple[Database, Optional[QueryState]]]:
-        """For each database, the query adapted to its columns (``None`` = skip it)."""
+    def _database_names(self) -> List[str]:
+        return self._dbs.names
+
+    def _plans(self, state: QueryState) -> List[Tuple[Database, Optional[QueryState]]]:
+        """For each database, ``state`` adapted to its columns (``None`` = skip it)."""
         table = self._view.table
         used = self._state.used_columns(self._view)
         self._dbs._handle_mismatch(table, self._dbs._differences(table, used, self._groupings))
         plans: List[Tuple[Database, Optional[QueryState]]] = []
         for db in self._dbs:
-            plans.append((db, _adapt(self._state, self._db_view(db)) if table in db.schema else None))
+            plans.append((db, _adapt(state, self._db_view(db)) if table in db.schema else None))
         return plans
 
     def statements(self) -> Dict[str, str]:
         """The SQL each database will run (values written in), by database name.
 
-        Databases that will be skipped are left out.
+        Databases that will be skipped are left out. :meth:`state` queries
+        show each query under a ``--`` comment.
         """
-        result = {}
-        for db, state in self._plans():
-            if state is not None:
-                statement = statement_for(self._db_view(db), db, state)
-                result[db.name] = inline(statement, db.backend.dialect.placeholder)
-        return result
+        result: Dict[str, List[str]] = {}
+        for label, plain in self._plain_states():
+            for db, state in self._plans(plain):
+                if state is not None:
+                    statement = statement_for(self._db_view(db), db, state)
+                    sql = inline(statement, db.backend.dialect.placeholder)
+                    result.setdefault(db.name, []).append("-- {}\n{}".format(label, sql) if label else sql)
+        return {name: "\n\n".join(parts) for name, parts in result.items()}
 
     def to_sql(self) -> str:
         """The SQL for every database, each headed by a ``-- database`` comment."""
         return "\n\n".join("-- {}\n{}".format(name, sql) for name, sql in self.statements().items())
 
-    def fetch(self) -> pd.DataFrame:
-        """Run the query on every database and stack the results."""
+    def _fetch_state(self, plain: QueryState) -> pd.DataFrame:
         frames = []
-        for db, state in self._plans():
+        for db, state in self._plans(plain):
             if state is None:
                 continue
             statement = statement_for(self._db_view(db), db, state)
             frame = db.backend.fetch(statement.sql, statement.params)
             frame.insert(0, DATABASE_COLUMN, db.name)
             frames.append(frame)
-        return _concat(frames, [DATABASE_COLUMN] + self._state.output_columns(self._view))
+        return _concat(frames, [DATABASE_COLUMN] + plain.output_columns(self._view))
 
     def __repr__(self) -> str:
         return "<MultiQuery on {} databases, table {}>\n{}".format(len(self._dbs), self._view.table, self.to_sql())

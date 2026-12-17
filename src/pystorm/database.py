@@ -152,6 +152,28 @@ class Database:
         """Largest ``values`` per rep (and per ``by`` column)."""
         return self.query(table, groupings).where(**filters).max(values, by).fetch()
 
+    def state(
+        self,
+        table: str,
+        values: Names,
+        by: Optional[Names] = None,
+        time: str = "SimTime",
+        groupings: Optional[Names] = None,
+        **filters: Any
+    ) -> pd.DataFrame:
+        """Running totals of change columns such as ``DeltaNumber``, per rep
+        and per ``by`` group, at every time something changed.
+
+        A filter on ``time`` picks a window (each total starts from its state
+        at the window start); filters on other columns must be on ``Scenario``,
+        ``Rep`` or a ``by`` column. See :meth:`pystorm.query.BaseQuery.state`.
+
+        Example:
+            >>> db.state("AirDefenseElementStatus", "DeltaNumber", by="AirDefenseElementName",
+            ...          SimTime=ps.ge(3))  # doctest: +SKIP
+        """
+        return self.query(table, groupings).where(**filters).state(values, by, time).fetch()
+
     # -- custom SQL -----------------------------------------------------------
 
     @property

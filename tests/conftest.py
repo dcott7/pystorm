@@ -75,6 +75,13 @@ def a2a(source: int, killer: int, victim: int, mission: int, shots: int) -> Dict
     }
 
 
+def ade(source: int, element: int, event: int, time: float, delta: int, side: Optional[int] = 2) -> Dict[str, Any]:
+    return {
+        "Source_PKEY": source, "AirDefenseElement_PKEY": element, "Event_PKEY": event, "Side_PKEY": side,
+        "Day_PKEY": 1, "SimTime": time, "DeltaNumber": delta,
+    }
+
+
 def sample_rows() -> Dict[str, List[Dict[str, Any]]]:
     """Two scenarios: Base reps 1-3 (rep 2 failed), Surge reps 1-2 plus a
     rep 3 that is recorded in ExcursionStatus but wrote no output."""
@@ -161,6 +168,28 @@ def sample_rows() -> Dict[str, List[Dict[str, Any]]]:
             a2a(1, killer=3, victim=4, mission=2, shots=4),
             a2a(1, killer=1, victim=2, mission=2, shots=5),
             a2a(3, killer=2, victim=1, mission=2, shots=1),
+        ],
+        "AirDefenseElement": [
+            {"PKEY": 1, "AirDefenseElementName": "SA-10 TEL"}, {"PKEY": 2, "AirDefenseElementName": "SA-10 Radar"},
+        ],
+        "Event": [
+            {"PKEY": 1, "EventName": "ARRIVE_IN_THEATER"}, {"PKEY": 2, "EventName": "RECEIVE_SHOT"},
+            {"PKEY": 3, "EventName": "REPAIR"},
+        ],
+        # Changes, not counts. Base 1: TEL 4 -> 2 (two shots at 1.5) -> 3 -> 2,
+        # Radar 2 -> 1. Base 3: TEL 4 -> 2. Surge 1: a TEL with no side, 3 -> 2.
+        "AirDefenseElementStatus": [
+            ade(1, element=1, event=1, time=0.0, delta=4),
+            ade(1, element=2, event=1, time=0.0, delta=2),
+            ade(1, element=1, event=2, time=1.5, delta=-1),
+            ade(1, element=1, event=2, time=1.5, delta=-1),
+            ade(1, element=2, event=2, time=2.0, delta=-1),
+            ade(1, element=1, event=3, time=3.0, delta=1),
+            ade(1, element=1, event=2, time=4.0, delta=-1),
+            ade(3, element=1, event=1, time=0.0, delta=4),
+            ade(3, element=1, event=2, time=2.0, delta=-2),
+            ade(4, element=1, event=1, time=1.0, delta=3, side=None),
+            ade(4, element=1, event=2, time=2.0, delta=-1, side=None),
         ],
         "AirRefueling": [
             refuel(1, mission=1, side=1, fuel=100, pct=0.25),
