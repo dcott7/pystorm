@@ -74,6 +74,26 @@ Backends
 .. autoclass:: pystorm.backends.SQLiteBackend
    :members:
 
+Input files
+-----------
+
+.. automodule:: pystorm._parser.grammar
+   :members:
+
+.. automodule:: pystorm._parser.parser
+   :members: parse, parse_file, parse_paths, PATHS
+
+.. automodule:: pystorm._parser.inputs
+   :members:
+
+.. automodule:: pystorm._parser.cache
+   :members: default_cache_dir, clear_cache, fingerprint, CacheOption
+
+.. automodule:: pystorm._parser.lexer
+   :members: tokenize, TokenType, ParseError
+
+.. autoclass:: pystorm._parser.lexer.Token
+
 Errors
 ------
 

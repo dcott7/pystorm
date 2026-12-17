@@ -1,0 +1,10 @@
+// paths.dat example for PyStorm simulation input files
+TypeAirAsset "./typeaa.dat"
+Squadron       "/full/path/to/squadron.dat"
+/*
+ignore the block comment
+these files should be ignored by the parser
+*/
+SideC2           
+ "../../../sidec2.dat"
+// ... Many more files paths follow
