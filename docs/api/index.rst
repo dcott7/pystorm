@@ -39,6 +39,11 @@ Querying
 .. automodule:: pystorm.filters
    :members:
 
+Groupings
+---------
+
+.. automodule:: pystorm.groupings
+
 Run selection
 -------------
 

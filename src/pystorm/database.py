@@ -10,11 +10,12 @@ import pandas as pd
 from pystorm.backends.base import Backend
 from pystorm.backends.mariadb import MariaDBBackend
 from pystorm.connection import ConnectionSpec
-from pystorm.errors import InvalidQueryError
+from pystorm.errors import GroupingMissingError, InvalidQueryError
 from pystorm.info import DatabaseInfo, collect_info
-from pystorm.query import DATABASE_COLUMN, RUN_COLUMNS, Names, Query
+from pystorm.groupings import build_grouped_view, grouping_tables
+from pystorm.query import DATABASE_COLUMN, RUN_COLUMNS, Names, Query, names_of
 from pystorm.schema import FK_SUFFIX, PKEY, SOURCE_TABLE, Schema, TableKind
-from pystorm.views import View, build_view
+from pystorm.views import View
 
 SOURCE_KEY = SOURCE_TABLE + FK_SUFFIX
 DESCRIBE_COLUMNS = ["Column", "ColumnType", "SourceTable", "SourceColumn"]
@@ -33,7 +34,7 @@ class Database:
     def __init__(self, backend: Backend) -> None:
         self.backend = backend
         self._schema: Optional[Schema] = None
-        self._views: Dict[str, View] = {}
+        self._views: Dict[Tuple[str, Tuple[str, ...]], View] = {}
         self._distinct_values: Dict[Tuple[str, str], FrozenSet[str]] = {}
 
     @property
@@ -61,12 +62,13 @@ class Database:
         """Table names, sorted; pass e.g. ``TableKind.FACT`` for one kind only."""
         return [t.name for t in self.schema.tables(kind)]
 
-    def describe(self, table: str) -> pd.DataFrame:
+    def describe(self, table: str, groupings: Optional[Names] = None) -> pd.DataFrame:
         """The columns :meth:`table` returns, with their type and origin.
 
         Columns: ``Column``, ``ColumnType``, ``SourceTable``, ``SourceColumn``.
+        Pass ``groupings`` to see the grouping columns they add.
         """
-        view = self._view(table)
+        view = self._view(table, names_of(groupings))
         return pd.DataFrame(
             [(c.name, c.type.value, c.table, c.column) for c in view.columns],
             columns=DESCRIBE_COLUMNS,
@@ -74,16 +76,33 @@ class Database:
 
     # -- builder queries ----------------------------------------------------
 
-    def query(self, table: str) -> Query:
+    def query(self, table: str, groupings: Optional[Names] = None) -> Query:
         """Start a :class:`~pystorm.query.Query` on ``table``.
+
+        Args:
+            table: Table name.
+            groupings: Dimensions whose groupings (``<Dim>UserDefined``
+                columns) to join in, e.g. ``"Aircraft"`` or
+                ``["KillerAircraft", "Mission"]``. They can then be selected,
+                filtered and aggregated by, all in the database. See
+                :mod:`pystorm.groupings`.
 
         Raises:
             UnknownTableError: if there is no such table (similar names are suggested).
+            GroupingMissingError: a grouping table is missing or empty (a
+                sim rerun empties them).
         """
-        return Query(self, self._view(table))
+        view = self._view(table, names_of(groupings))
+        self._check_groupings(view)
+        return Query(self, view)
 
     def table(
-        self, table: str, columns: Optional[Sequence[str]] = None, limit: Optional[int] = None, **filters: Any
+        self,
+        table: str,
+        columns: Optional[Sequence[str]] = None,
+        limit: Optional[int] = None,
+        groupings: Optional[Names] = None,
+        **filters: Any
     ) -> pd.DataFrame:
         """Rows of ``table`` with every dimension joined in.
 
@@ -95,33 +114,43 @@ class Database:
             table: Table name.
             columns: Return only these columns (see :meth:`describe`).
             limit: Return at most this many rows.
+            groupings: Dimensions whose groupings to join in (see :meth:`query`).
             **filters: Column filters, e.g. ``SideName="Blue"`` or
                 ``Rep=ps.le(10)``; see :mod:`pystorm.filters`.
         """
-        query = self.query(table).where(**filters).limit(limit)
+        query = self.query(table, groupings).where(**filters).limit(limit)
         if columns is not None:
             query = query.select(*columns)
         return query.fetch()
 
-    def sum(self, table: str, values: Names, by: Optional[Names] = None, **filters: Any) -> pd.DataFrame:
+    def sum(
+        self, table: str, values: Names, by: Optional[Names] = None, groupings: Optional[Names] = None, **filters: Any
+    ) -> pd.DataFrame:
         """Sum ``values`` per rep (and per ``by`` column) in the database.
 
         The result has ``Database``, ``Scenario``, ``Rep``, the ``by``
-        columns, then the sums.
+        columns, then the sums. ``by`` and the filters may use grouping
+        columns when ``groupings`` names their dimensions (see :meth:`query`).
         """
-        return self.query(table).where(**filters).sum(values, by).fetch()
+        return self.query(table, groupings).where(**filters).sum(values, by).fetch()
 
-    def count(self, table: str, by: Optional[Names] = None, **filters: Any) -> pd.DataFrame:
+    def count(
+        self, table: str, by: Optional[Names] = None, groupings: Optional[Names] = None, **filters: Any
+    ) -> pd.DataFrame:
         """Count rows per rep (and per ``by`` column), in a ``count`` column."""
-        return self.query(table).where(**filters).count(by).fetch()
+        return self.query(table, groupings).where(**filters).count(by).fetch()
 
-    def min(self, table: str, values: Names, by: Optional[Names] = None, **filters: Any) -> pd.DataFrame:
+    def min(
+        self, table: str, values: Names, by: Optional[Names] = None, groupings: Optional[Names] = None, **filters: Any
+    ) -> pd.DataFrame:
         """Smallest ``values`` per rep (and per ``by`` column)."""
-        return self.query(table).where(**filters).min(values, by).fetch()
+        return self.query(table, groupings).where(**filters).min(values, by).fetch()
 
-    def max(self, table: str, values: Names, by: Optional[Names] = None, **filters: Any) -> pd.DataFrame:
+    def max(
+        self, table: str, values: Names, by: Optional[Names] = None, groupings: Optional[Names] = None, **filters: Any
+    ) -> pd.DataFrame:
         """Largest ``values`` per rep (and per ``by`` column)."""
-        return self.query(table).where(**filters).max(values, by).fetch()
+        return self.query(table, groupings).where(**filters).max(values, by).fetch()
 
     # -- custom SQL -----------------------------------------------------------
 
@@ -160,11 +189,23 @@ class Database:
 
     # -- internals ------------------------------------------------------------
 
-    def _view(self, table: str) -> View:
-        view = self._views.get(table)
+    def _view(self, table: str, groupings: Tuple[str, ...] = ()) -> View:
+        key = (table, groupings)
+        view = self._views.get(key)
         if view is None:
-            view = self._views[table] = build_view(self.schema, table)
+            view = self._views[key] = build_grouped_view(self.schema, table, groupings)
         return view
+
+    def _check_groupings(self, view: View) -> None:
+        """Raise if a grouping table the view reads is empty (read fresh each time)."""
+        q = self.backend.dialect.quote
+        for table in grouping_tables(view):
+            _, rows = self.backend.execute("SELECT 1 FROM {} LIMIT 1".format(q(table)))
+            if not rows:
+                raise GroupingMissingError(
+                    "{} is empty in {}: a sim rerun empties the grouping tables. Set the "
+                    "groupings up again in the sim GUI".format(table, self.name)
+                )
 
     def _distinct(self, table: str, column: str) -> FrozenSet[str]:
         """Distinct non-missing values of a (small) dimension column, cached."""

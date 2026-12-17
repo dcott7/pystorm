@@ -8,7 +8,7 @@ inlined SQL.
 from __future__ import annotations
 
 import decimal
-from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Tuple
+from typing import Any, Callable, Dict, List, NamedTuple, Optional, Sequence, Tuple
 
 from pystorm.backends.base import Dialect
 from pystorm.filters import Filter
@@ -88,12 +88,7 @@ def render(
         where_sql.append(_condition(ref(column), condition, dialect, params))
 
     parts = ["SELECT\n" + ",\n".join(INDENT + c for c in select_sql), "FROM {} {}".format(q(view.table), FACT_ALIAS)]
-    parts += [
-        "LEFT JOIN {t} ON {t}.{pk} = {f}.{fk}".format(
-            t=q(j.table), pk=q(PKEY), f=FACT_ALIAS, fk=q(j.fact_column)
-        )
-        for j in _joins(used)
-    ]
+    parts += [_join(j, q) for j in _joins(used)]
     if where_sql:
         parts.append("WHERE " + "\n  AND ".join(where_sql))
     if group_sql:
@@ -107,9 +102,31 @@ def render(
 def _joins(columns: Sequence[ResultColumn]) -> List[Join]:
     seen: Dict[str, Join] = {}
     for column in columns:
-        if column.join is not None:
-            seen.setdefault(column.join.alias, column.join)
+        for join in (column.parent, column.join):
+            if join is not None:
+                seen.setdefault(join.alias, join)
     return list(seen.values())
+
+
+def _join(join: Join, q: Callable[[str], str]) -> str:
+    lookup = join.lookup
+    if lookup is not None:
+        base, table = q(lookup.base), q(join.table)
+        name = "{}.{}".format(base, q(lookup.name_column))
+        selected = [name] + [
+            "MAX({}.{c}) AS {c}".format(table, c=q(column)) for column in lookup.columns
+        ]
+        source = "(\n{i}SELECT {}\n{i}FROM {}\n{i}JOIN {t} ON {t}.{} = {}.{}\n{i}GROUP BY {}\n)".format(
+            ", ".join(selected), base, q(lookup.key), base, q(PKEY), name, i=INDENT, t=table
+        )
+    else:
+        source = q(join.table)
+    alias = q(join.alias)
+    if join.alias != join.table:
+        source += " " + alias
+    return "LEFT JOIN {} ON {}.{} = {}.{}".format(
+        source, alias, q(join.key), q(join.left), q(join.fact_column)
+    )
 
 
 def _condition(ref: str, condition: Filter, dialect: Dialect, params: List[Any]) -> str:
